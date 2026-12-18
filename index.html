@@ -61,7 +61,6 @@
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var addRipple = function () {};
 
   function starfield(canvas, density, twinkle) {
     var ctx = canvas.getContext('2d'), stars = [], dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -115,52 +114,20 @@
         c: cols[(Math.random() * cols.length) | 0]
       };
     }
+    // pre-render one soft spark per colour, so each frame is just image draws
+    var sprites = {};
+    cols.forEach(function (col) {
+      var sc = document.createElement('canvas'); sc.width = sc.height = 32;
+      var sx = sc.getContext('2d'), g = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, 'rgba(255,255,255,1)');
+      g.addColorStop(0.15, 'rgba(' + col + ',1)');
+      g.addColorStop(1, 'rgba(' + col + ',0)');
+      sx.fillStyle = g; sx.fillRect(0, 0, 32, 32);
+      sprites[col] = sc;
+    });
     size();
     for (var i = 0; i < 45; i++) parts.push(spawn(true));
-    var last = null, waves = [];
-    // tap ripples: expanding rings like a drop on dark water
-    addRipple = function (x, y) {
-      waves.push({ x: x, y: y, age: 0 });
-      if (waves.length > 6) waves.shift();
-      if (reduce) requestAnimationFrame(tick);
-    };
-    function drawWaves(dt) {
-      var SPEED = Math.max(w, h) * 0.55, LIFE = 2.2;
-      for (var j = waves.length - 1; j >= 0; j--) {
-        var wv = waves[j];
-        wv.age += dt;
-        if (wv.age > LIFE) { waves.splice(j, 1); continue; }
-        var fade = 1 - wv.age / LIFE;
-        // soft light where the finger touched
-        var gl = ctx.createRadialGradient(wv.x, wv.y, 0, wv.x, wv.y, 60);
-        gl.addColorStop(0, 'rgba(190,215,255,' + (0.22 * fade * fade) + ')');
-        gl.addColorStop(1, 'rgba(190,215,255,0)');
-        ctx.fillStyle = gl;
-        ctx.beginPath(); ctx.arc(wv.x, wv.y, 60, 0, Math.PI * 2); ctx.fill();
-        // three trailing rings
-        for (var n = 0; n < 3; n++) {
-          var rad = (wv.age - n * 0.16) * SPEED;
-          if (rad <= 0) continue;
-          var a = fade * fade * (0.42 - n * 0.11);
-          ctx.lineWidth = 1.4 - n * 0.3;
-          ctx.strokeStyle = 'rgba(200,222,255,' + a + ')';
-          ctx.shadowColor = 'rgba(150,190,255,' + a + ')';
-          ctx.shadowBlur = 12;
-          ctx.beginPath(); ctx.arc(wv.x, wv.y, rad, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.shadowBlur = 0;
-        // nudge sparks outward as the front ring passes them
-        var front = wv.age * SPEED;
-        for (var q = 0; q < parts.length; q++) {
-          var pp = parts[q], dx = pp.x - wv.x, dy = pp.y - wv.y, dd = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (Math.abs(dd - front) < 18) {
-            var push = 40 * fade * dt * 10;
-            pp.x += dx / dd * push; pp.y += dy / dd * push;
-          }
-        }
-      }
-      return waves.length > 0;
-    }
+    var last = null;
     function tick(t) {
       if (last === null) last = t;
       var dt = Math.min(0.05, (t - last) / 1000); last = t;
@@ -170,25 +137,19 @@
         var p = parts[i];
         p.life += dt; p.y += p.vy * dt; p.x += p.vx * dt + Math.sin((t / 700) + i) * 0.15;
         if (p.life > p.max || p.y < -10) { parts[i] = spawn(false); continue; }
-        var k = p.life / p.max, a = Math.sin(Math.PI * k) * 0.7;
-        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, 'rgba(' + p.c + ',' + a + ')');
-        g.addColorStop(1, 'rgba(' + p.c + ',0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2); ctx.fill();
+        var k = p.life / p.max, a = Math.sin(Math.PI * k) * 0.7, rr = p.r * 4;
+        ctx.globalAlpha = a;
+        ctx.drawImage(sprites[p.c], p.x - rr, p.y - rr, rr * 2, rr * 2);
       }
-      var rippling = drawWaves(dt);
-      if (!reduce || rippling) requestAnimationFrame(tick); else last = null;
+      if (!reduce) requestAnimationFrame(tick);
     }
     window.addEventListener('resize', size);
     requestAnimationFrame(tick);
   })();
 
-  // desktop: tilt toward the cursor. touch: tapping ripples the card like water
+  // desktop only: tilt toward the cursor
   (function () {
-    var card = document.getElementById('card'), inner = card.querySelector('.card__inner'), MAX = 14;
+    var card = document.getElementById('card'), MAX = 14;
     function set(x, y) {
       card.style.setProperty('--ry', (x * MAX).toFixed(2) + 'deg');
       card.style.setProperty('--rx', (-y * MAX).toFixed(2) + 'deg');
@@ -207,12 +168,6 @@
       var p = rel(e); set(p[0], p[1]);
     });
     card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rest(); });
-    card.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse') return;
-      var r = inner.getBoundingClientRect();
-      addRipple(e.clientX - r.left, e.clientY - r.top);
-      card.classList.remove('is-rippling'); void card.offsetWidth; card.classList.add('is-rippling');
-    });
   })();
 })();
 </script>
