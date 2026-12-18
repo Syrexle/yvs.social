@@ -49,54 +49,28 @@
 </svg>
 <span class="moon" aria-hidden="true"></span>
 
+<h1 class="sr-only">yvs.social</h1>
+
 <main class="stage">
   <div class="card" aria-hidden="true">
+    <span class="rim rim--glow"></span>
     <div class="card__inner">
       <canvas id="cardstars"></canvas>
       <span class="halo"></span>
-      <span class="glow"></span>
+      <span class="core"></span>
+      <span class="core core--hot"></span>
+      <span class="seam"></span>
+      <canvas id="embers"></canvas>
+      <span class="sheen"></span>
       <span class="ghost ghost--1"></span>
       <span class="ghost ghost--2"></span>
       <span class="ghost ghost--3"></span>
-
-      <!-- chart -->
-      <svg class="chart" viewBox="0 0 300 120" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#3ddc84" stop-opacity=".35"/>
-            <stop offset="1" stop-color="#3ddc84" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <g class="chart__grid">
-          <line x1="0" x2="300" y1="20" y2="20"/><line x1="0" x2="300" y1="45" y2="45"/>
-          <line x1="0" x2="300" y1="70" y2="70"/><line x1="0" x2="300" y1="95" y2="95"/>
-        </g>
-        <path class="chart__area" d="M0.0 106.6 L2.5 110.0 L5.0 108.2 L7.5 101.7 L10.0 94.0 L12.5 88.0 L15.0 87.0 L17.5 84.8 L20.0 85.1 L22.5 90.2 L25.0 91.5 L27.5 86.5 L30.0 84.6 L32.5 85.2 L35.0 89.2 L37.5 88.8 L40.0 90.6 L42.5 89.7 L45.0 86.8 L47.5 96.1 L50.0 95.8 L52.5 101.5 L55.0 104.9 L57.5 109.6 L60.0 103.9 L62.5 100.2 L65.0 97.2 L67.5 99.7 L70.0 105.3 L72.5 106.3 L75.0 104.6 L77.5 104.1 L80.0 100.3 L82.5 101.1 L85.0 92.4 L87.5 88.7 L90.0 79.1 L92.5 77.2 L95.0 77.5 L97.5 80.5 L100.0 76.1 L102.5 70.7 L105.0 69.2 L107.5 66.6 L110.0 67.1 L112.5 68.2 L115.0 68.7 L117.5 76.3 L120.0 80.0 L122.5 79.1 L125.0 77.8 L127.5 72.2 L130.0 68.6 L132.5 66.0 L135.0 65.0 L137.5 74.3 L140.0 73.4 L142.5 76.5 L145.0 73.6 L147.5 74.1 L150.0 74.9 L152.5 76.5 L155.0 77.1 L157.5 85.0 L160.0 91.4 L162.5 85.2 L165.0 82.6 L167.5 83.8 L170.0 84.6 L172.5 85.5 L175.0 70.3 L177.5 67.3 L180.0 66.5 L182.5 68.8 L185.0 78.6 L187.5 77.3 L190.0 70.4 L192.5 65.5 L195.0 63.6 L197.5 65.6 L200.0 70.1 L202.5 69.1 L205.0 70.2 L207.5 74.5 L210.0 66.4 L212.5 69.9 L215.0 71.6 L217.5 81.5 L220.0 73.2 L222.5 73.2 L225.0 72.8 L227.5 70.8 L230.0 73.9 L232.5 75.9 L235.0 73.9 L237.5 76.9 L240.0 74.7 L242.5 68.6 L245.0 64.5 L247.5 57.5 L250.0 52.0 L252.5 43.5 L255.0 41.5 L257.5 38.9 L260.0 43.0 L262.5 43.1 L265.0 45.6 L267.5 45.2 L270.0 49.1 L272.5 47.0 L275.0 34.8 L277.5 37.5 L280.0 34.2 L282.5 30.7 L285.0 33.3 L287.5 33.9 L290.0 35.5 L292.5 32.8 L295.0 34.9 L297.5 22.6 L300.0 18.0 L300 120 L0 120Z"/>
-        <path class="chart__line" pathLength="1" d="M0.0 106.6 L2.5 110.0 L5.0 108.2 L7.5 101.7 L10.0 94.0 L12.5 88.0 L15.0 87.0 L17.5 84.8 L20.0 85.1 L22.5 90.2 L25.0 91.5 L27.5 86.5 L30.0 84.6 L32.5 85.2 L35.0 89.2 L37.5 88.8 L40.0 90.6 L42.5 89.7 L45.0 86.8 L47.5 96.1 L50.0 95.8 L52.5 101.5 L55.0 104.9 L57.5 109.6 L60.0 103.9 L62.5 100.2 L65.0 97.2 L67.5 99.7 L70.0 105.3 L72.5 106.3 L75.0 104.6 L77.5 104.1 L80.0 100.3 L82.5 101.1 L85.0 92.4 L87.5 88.7 L90.0 79.1 L92.5 77.2 L95.0 77.5 L97.5 80.5 L100.0 76.1 L102.5 70.7 L105.0 69.2 L107.5 66.6 L110.0 67.1 L112.5 68.2 L115.0 68.7 L117.5 76.3 L120.0 80.0 L122.5 79.1 L125.0 77.8 L127.5 72.2 L130.0 68.6 L132.5 66.0 L135.0 65.0 L137.5 74.3 L140.0 73.4 L142.5 76.5 L145.0 73.6 L147.5 74.1 L150.0 74.9 L152.5 76.5 L155.0 77.1 L157.5 85.0 L160.0 91.4 L162.5 85.2 L165.0 82.6 L167.5 83.8 L170.0 84.6 L172.5 85.5 L175.0 70.3 L177.5 67.3 L180.0 66.5 L182.5 68.8 L185.0 78.6 L187.5 77.3 L190.0 70.4 L192.5 65.5 L195.0 63.6 L197.5 65.6 L200.0 70.1 L202.5 69.1 L205.0 70.2 L207.5 74.5 L210.0 66.4 L212.5 69.9 L215.0 71.6 L217.5 81.5 L220.0 73.2 L222.5 73.2 L225.0 72.8 L227.5 70.8 L230.0 73.9 L232.5 75.9 L235.0 73.9 L237.5 76.9 L240.0 74.7 L242.5 68.6 L245.0 64.5 L247.5 57.5 L250.0 52.0 L252.5 43.5 L255.0 41.5 L257.5 38.9 L260.0 43.0 L262.5 43.1 L265.0 45.6 L267.5 45.2 L270.0 49.1 L272.5 47.0 L275.0 34.8 L277.5 37.5 L280.0 34.2 L282.5 30.7 L285.0 33.3 L287.5 33.9 L290.0 35.5 L292.5 32.8 L295.0 34.9 L297.5 22.6 L300.0 18.0"/>
-        <line class="chart__cursor" x1="200" x2="200" y1="8" y2="120"/>
-      </svg>
-      <span class="scrub"></span>
     </div>
-
-    <!-- star + flare sit above the card edges -->
+    <span class="rim"></span>
     <span class="flare"></span>
     <span class="beam"></span>
-    <svg class="star" viewBox="-100 -100 200 200">
-      <defs>
-        <linearGradient id="starfill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffffff"/>
-          <stop offset=".48" stop-color="#f2f8ff"/>
-          <stop offset=".52" stop-color="#cfe6fb"/>
-          <stop offset="1" stop-color="#8fc3ec"/>
-        </linearGradient>
-      </defs>
-      <path d="M0 -100 L18 -18 L100 0 L18 18 L0 100 L-18 18 L-100 0 L-18 -18 Z" fill="url(#starfill)"/>
-      <circle r="7" fill="#fff"/>
-    </svg>
   </div>
 </main>
-
-<p class="label">yvs.social</p>
 
 <script>
 (function () {
@@ -136,6 +110,50 @@
   }
   starfield(document.getElementById('stars'), 2600, true);
   starfield(document.getElementById('cardstars'), 1800, false);
+
+  // embers drifting up inside the card: something is cooking
+  (function () {
+    var c = document.getElementById('embers'), ctx = c.getContext('2d');
+    var dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], w, h;
+    var cols = ['220,235,255', '160,200,250', '255,170,140', '190,160,255'];
+    function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function spawn(initial) {
+      return {
+        x: w / 2 + (Math.random() + Math.random() - 1) * w * 0.38,
+        y: initial ? Math.random() * h : h * (0.5 + Math.random() * 0.35),
+        r: Math.random() * 0.8 + 0.25,
+        vy: -(Math.random() * 14 + 6),
+        vx: (Math.random() - 0.5) * 6,
+        life: 0, max: Math.random() * 5 + 4,
+        c: cols[(Math.random() * cols.length) | 0]
+      };
+    }
+    size();
+    for (var i = 0; i < 45; i++) parts.push(spawn(true));
+    var last = null;
+    function tick(t) {
+      if (last === null) last = t;
+      var dt = Math.min(0.05, (t - last) / 1000); last = t;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.life += dt; p.y += p.vy * dt; p.x += p.vx * dt + Math.sin((t / 700) + i) * 0.15;
+        if (p.life > p.max || p.y < -10) { parts[i] = spawn(false); continue; }
+        var k = p.life / p.max, a = Math.sin(Math.PI * k) * 0.7;
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0, 'rgba(' + p.c + ',' + a + ')');
+        g.addColorStop(1, 'rgba(' + p.c + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(tick);
+    }
+    window.addEventListener('resize', size);
+    requestAnimationFrame(tick);
+  })();
 })();
 </script>
 </body>

@@ -1,4 +1,4 @@
-/* yvs.social — deep space showcase: grid, orbit, card with star flare + chart. Fixed, no scroll. */
+/* yvs.social — deep space showcase: grid, orbit, and a glowing mystery card. Fixed, no scroll. */
 :root {
   --space: #070b14;
   --navy: #0f1b2d;
@@ -82,7 +82,7 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #05070b 0%, #04060a 62%, #0d1016 62%, #0b0e14 100%);
+  background: radial-gradient(ellipse 90% 70% at 50% 46%, #0a0d14 0%, #04060a 70%, #020305 100%);
   box-shadow:
     0 0 0 1px rgba(220, 235, 255, 0.06),
     0 40px 80px -20px rgba(0, 0, 0, 0.8),
@@ -90,17 +90,44 @@ body {
 }
 .card__inner canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; }
 
-/* star position inside the card */
-.card { --sx: 50%; --sy: 30%; }
+/* ---------- mystery card ---------- */
+.card { --sx: 50%; --sy: 46%; animation: float 7s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
 
-.glow, .halo, .ghost, .flare, .beam, .star { position: absolute; pointer-events: none; }
-.glow {
-  left: var(--sx); top: var(--sy);
-  width: 75%; aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(220, 235, 255, 0.55) 0%, rgba(120, 170, 230, 0.18) 30%, transparent 62%);
-  animation: breathe 6s ease-in-out infinite;
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+#embers { opacity: 1 !important; z-index: 2; }
+
+.halo, .core, .seam, .sheen, .ghost, .flare, .beam, .rim { position: absolute; pointer-events: none; }
+
+/* light building up inside */
+.core {
+  left: var(--sx); top: var(--sy);
+  width: 120%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(200, 225, 255, 0.42) 0%,
+    rgba(120, 165, 235, 0.22) 22%,
+    rgba(150, 110, 230, 0.10) 40%,
+    transparent 62%);
+  animation: brew 5s ease-in-out infinite;
+}
+.core--hot {
+  width: 46%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(210, 230, 255, 0.45) 25%, rgba(255, 170, 140, 0.10) 55%, transparent 70%);
+  filter: blur(6px);
+  animation: simmer 2.6s ease-in-out infinite;
+}
+@keyframes brew   { 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.8; } }
+@keyframes simmer {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
+  35%      { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+  60%      { transform: translate(-50%, -50%) scale(0.98); opacity: 0.85; }
+}
+
 .halo {
   left: var(--sx); top: var(--sy);
   width: 118%; aspect-ratio: 1;
@@ -108,99 +135,92 @@ body {
   border-radius: 50%;
   border: 6px solid rgba(160, 190, 230, 0.07);
   box-shadow: 0 0 24px rgba(160, 190, 230, 0.08), inset 0 0 24px rgba(160, 190, 230, 0.06);
+  animation: halo 9s linear infinite;
 }
+@keyframes halo { 50% { border-color: rgba(160, 190, 230, 0.13); } }
+
+/* a hairline of light, like the card is about to split open */
+.seam {
+  left: 8%; right: 8%;
+  top: var(--sy);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(220, 235, 255, 0.9) 50%, transparent);
+  box-shadow: 0 0 12px rgba(200, 225, 255, 0.8), 0 0 30px rgba(140, 190, 240, 0.5);
+  animation: crack 5s ease-in-out infinite;
+}
+@keyframes crack { 0%, 100% { opacity: 0.35; transform: scaleX(0.7); } 50% { opacity: 1; transform: scaleX(1); } }
+
+/* a slow glint sweeping across the surface */
+.sheen {
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.07) 48%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.07) 52%, transparent 65%);
+  background-size: 300% 100%;
+  animation: sheen 7s ease-in-out infinite;
+}
+@keyframes sheen { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
+
 .ghost { border-radius: 50%; }
 .ghost--1 { left: calc(var(--sx) + 22%); top: calc(var(--sy) + 13%); width: 4%; aspect-ratio: 1; background: rgba(200, 220, 255, 0.1); }
 .ghost--2 { left: calc(var(--sx) + 31%); top: calc(var(--sy) + 15%); width: 12%; aspect-ratio: 1; border: 1px solid rgba(200, 220, 255, 0.14); }
 .ghost--3 { left: calc(var(--sx) - 38%); top: calc(var(--sy) - 12%); width: 2.6%; aspect-ratio: 1; background: rgba(200, 220, 255, 0.12); }
 
-.star {
-  left: var(--sx); top: var(--sy);
-  width: 34%; aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  filter: drop-shadow(0 0 14px rgba(220, 235, 255, 0.75)) drop-shadow(0 0 40px rgba(140, 190, 240, 0.45));
-  animation: pulse 6s ease-in-out infinite;
+/* glowing rim that travels around the card */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.rim {
+  inset: -1px;
+  z-index: 4;
+  padding: 1.5px;
+  background: conic-gradient(from var(--spin),
+    rgba(200, 225, 255, 0.05) 0deg,
+    rgba(200, 225, 255, 0.95) 40deg,
+    rgba(160, 130, 255, 0.6) 80deg,
+    rgba(200, 225, 255, 0.05) 140deg,
+    rgba(200, 225, 255, 0.05) 180deg,
+    rgba(255, 170, 140, 0.8) 230deg,
+    rgba(200, 225, 255, 0.95) 270deg,
+    rgba(200, 225, 255, 0.05) 330deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin 6s linear infinite;
 }
-/* horizontal lens streak: runs past the card across the screen */
+.rim--glow {
+  inset: -14px;
+  z-index: 0;
+  padding: 0;
+  -webkit-mask: none;
+  mask: none;
+  filter: blur(22px);
+  opacity: 0.55;
+}
+@keyframes spin { to { --spin: 360deg; } }
+
+/* solar streak across the screen */
 .flare {
   left: 50%; top: var(--sy);
   width: 160vw; height: 2px;
   transform: translate(-50%, -50%);
-  z-index: 3;
+  z-index: 5;
   background: linear-gradient(90deg, transparent 0%, rgba(170, 205, 245, 0.08) 20%, rgba(200, 225, 255, 0.55) 44%, #fff 50%, rgba(200, 225, 255, 0.55) 56%, rgba(170, 205, 245, 0.08) 80%, transparent 100%);
   filter: blur(0.4px);
-  animation: streak 6s ease-in-out infinite;
+  animation: streak 5s ease-in-out infinite;
 }
 .beam {
   left: var(--sx); top: var(--sy);
-  width: 1px; height: 64%;
+  width: 1px; height: 70%;
   transform: translate(-50%, -50%);
-  z-index: 3;
+  z-index: 5;
   background: linear-gradient(180deg, transparent, rgba(200, 225, 255, 0.35) 45%, rgba(200, 225, 255, 0.35) 55%, transparent);
+  animation: streak 5s ease-in-out infinite;
 }
-@keyframes pulse   { 50% { filter: drop-shadow(0 0 20px rgba(220, 235, 255, 0.9)) drop-shadow(0 0 56px rgba(140, 190, 240, 0.55)); } }
-@keyframes breathe { 50% { opacity: 0.75; transform: translate(-50%, -50%) scale(1.06); } }
-@keyframes streak  { 50% { opacity: 0.7; } }
-
-/* ---------- chart ---------- */
-.chart {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 6%;
-  width: 86%;
-  height: 30%;
-  overflow: visible;
-}
-.chart__grid line { stroke: rgba(220, 235, 255, 0.12); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
-.chart__area { fill: url(#area); }
-.chart__line {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 1.4;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 4px rgba(61, 220, 132, 0.6));
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 2.4s 0.4s ease-out forwards;
-}
-.chart__cursor { stroke: rgba(61, 220, 132, 0.7); stroke-width: 1; vector-effect: non-scaling-stroke; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-
-.scrub {
-  position: absolute;
-  /* cursor at x=200/300 of the chart, y≈70/120 */
-  left: calc(7% + 86% * 0.6667);
-  bottom: calc(6% + 30% * (1 - 70 / 120));
-  width: 18px; height: 18px;
-  transform: translate(-50%, 50%);
-  border-radius: 50%;
-  background: #0b0e14;
-  border: 4px solid #e9f1ff;
-  box-shadow: 0 0 0 6px rgba(233, 241, 255, 0.08), 0 0 14px rgba(233, 241, 255, 0.4);
-}
-
-/* ---------- label ---------- */
-.label {
-  position: fixed;
-  left: calc(4.5vw + 22px);
-  bottom: 28px;
-  margin: 0;
-  z-index: 4;
-  font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0.32em;
-  color: #eef4ff;
-}
+@keyframes streak { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
 @media (max-width: 640px) {
   :root { --card-w: min(300px, 74vw); }
-  .label { left: 50%; transform: translateX(-50%); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); font-size: 13px; }
   .moon { width: 28px; height: 28px; left: calc(50% + var(--card-w) / 2 - 10px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
-  .chart__line { stroke-dashoffset: 0; }
 }
