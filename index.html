@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YV$ · Exclusive social and networking for people who make money online</title>
 <meta name="description" content="YV$ is an exclusive, curated social and networking space for people who make money on the internet. Coming soon.">
-<meta name="theme-color" content="#081014">
+<meta name="theme-color" content="#027f82">
 <link rel="canonical" href="https://yvs.social/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -23,45 +23,88 @@
 <meta name="twitter:description" content="Exclusive, curated social and networking for people who make money on the internet. Coming soon.">
 <meta name="twitter:image" content="https://yvs.social/assets/og-image.jpg">
 
-<link rel="preload" as="image" href="assets/yvs-logo-960.webp" imagesrcset="assets/yvs-logo-480.webp 480w, assets/yvs-logo-960.webp 960w" imagesizes="(max-width: 640px) 92vw, 620px">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
 
-<header class="topbar">
-  <span class="wordmark">YV$</span>
-  <span class="pill"><span class="dot" aria-hidden="true"></span>Coming soon</span>
-</header>
+<main class="desktop">
 
-<main class="hero">
-  <h1 class="logo-wrap">
-    <img class="logo"
-         src="assets/yvs-logo-960.webp"
-         srcset="assets/yvs-logo-480.webp 480w, assets/yvs-logo-960.webp 960w"
-         sizes="(max-width: 640px) 92vw, 620px"
-         width="960" height="698"
-         alt="YV$">
-  </h1>
+  <!-- main window -->
+  <section class="window window--main" aria-labelledby="wordmark">
+    <header class="titlebar">
+      <span class="titlebar__icon" aria-hidden="true">&#9670;</span>
+      <span class="titlebar__text">YV$.exe</span>
+      <span class="titlebar__buttons" aria-hidden="true">
+        <span class="tbtn">_</span><span class="tbtn">&#9633;</span><span class="tbtn">&times;</span>
+      </span>
+    </header>
 
-  <p class="eyebrow">Exclusive <span>&#9670;</span> Curated <span>&#9670;</span> Online</p>
+    <div class="screen">
+      <!-- decorative sparkles, diamonds and bolts -->
+      <span class="deco spark s1" aria-hidden="true">&#10022;</span>
+      <span class="deco spark s2" aria-hidden="true">&#10022;</span>
+      <span class="deco spark s3" aria-hidden="true">&#10022;</span>
+      <span class="deco gem g1" aria-hidden="true">&#9670;</span>
+      <span class="deco gem g2" aria-hidden="true">&#9670;</span>
+      <span class="deco gem g3" aria-hidden="true">&#9670;</span>
+      <svg class="deco bolt b1" viewBox="0 0 12 20" aria-hidden="true"><path d="M7 0h5L8 8h4L2 20l3-9H1z"/></svg>
+      <svg class="deco bolt b2" viewBox="0 0 12 20" aria-hidden="true"><path d="M7 0h5L8 8h4L2 20l3-9H1z"/></svg>
 
-  <p class="headline">The room for people who <em>make money on the internet.</em></p>
+      <p class="kicker">Exclusive &#9670; Curated &#9670; Online</p>
+      <h1 id="wordmark" class="wordmark">YV$</h1>
+      <p class="tagline">The room for people who make money on the internet.</p>
+      <p class="copy">A curated social and networking space. <br>Not open to everyone. Not open yet.</p>
 
-  <p class="sub">A curated social and networking space. Not open to everyone, and not open yet.</p>
+      <div class="loader">
+        <div class="progress" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="loader__label" role="status">Loading&hellip; coming soon<span class="cursor" aria-hidden="true">_</span></p>
+      </div>
+    </div>
+  </section>
 
-  <div class="status" role="status">
-    <span class="dot" aria-hidden="true"></span>
-    Doors open soon
-  </div>
+  <!-- access dialog -->
+  <section class="window window--dialog" aria-labelledby="access-title">
+    <header class="titlebar titlebar--small">
+      <span class="titlebar__text" id="access-title">access.exe</span>
+      <span class="titlebar__buttons" aria-hidden="true"><span class="tbtn">&times;</span></span>
+    </header>
+    <div class="dialog">
+      <span class="dialog__icon" aria-hidden="true">$</span>
+      <div class="dialog__body">
+        <p><strong>Membership is curated.</strong></p>
+        <p>Access requests open soon.</p>
+      </div>
+    </div>
+    <div class="dialog__actions">
+      <button class="btn" type="button" disabled>Request access</button>
+    </div>
+  </section>
+
 </main>
 
-<footer class="footer">
-  <span>&copy; 2026 YV$</span>
-  <span>yvs.social</span>
+<footer class="taskbar">
+  <span class="start"><span class="start__logo" aria-hidden="true">&#9670;</span>YV$</span>
+  <span class="task">YV$.exe</span>
+  <span class="tray">
+    <span class="tray__site">yvs.social</span>
+    <time class="tray__clock" id="clock"></time>
+  </span>
 </footer>
+
+<script>
+  (function () {
+    var el = document.getElementById('clock');
+    function tick() {
+      el.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    tick();
+    setInterval(tick, 15000);
+  })();
+</script>
 </body>
 </html>
