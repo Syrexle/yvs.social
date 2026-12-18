@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>yvs.social</title>
-<meta name="description" content="yvs.social">
+<meta name="description" content="Mazaj @ 7pm ET">
 <meta name="theme-color" content="#070b14">
 <link rel="canonical" href="https://yvs.social/">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -23,7 +23,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -36,33 +36,8 @@
   <canvas id="stars"></canvas>
 </div>
 
-<!-- thin layout grid, like a design showcase -->
-<div class="grid" aria-hidden="true">
-  <span class="g g-v g-v1"></span><span class="g g-v g-v2"></span>
-  <span class="g g-v g-v3"></span><span class="g g-v g-v4"></span>
-  <span class="g g-h g-h1"></span><span class="g g-h g-h2"></span>
-</div>
-
-<h1 class="sr-only">yvs.social</h1>
-
 <main class="stage">
-  <div class="deck" aria-hidden="true">
-    <span class="rim rim--glow"></span>
-    <!-- thickness of the sealed stack: card edges on the right and bottom -->
-    <span class="side side--right"><span class="band band--side"></span></span>
-    <span class="side side--bottom"></span>
-    <!-- top card -->
-    <div class="card">
-      <div class="card__inner">
-        <canvas id="cardstars"></canvas>
-        <canvas id="embers"></canvas>
-      </div>
-      <span class="rim"></span>
-      <!-- seal strip + emblem -->
-      <span class="band"></span>
-      <span class="seal"><span class="seal__ring"></span></span>
-    </div>
-  </div>
+  <h1 class="script">Mazaj <span class="script__when"><span class="script__at">@</span> 7pm ET</span></h1>
 </main>
 
 <script>
@@ -102,57 +77,6 @@
     window.addEventListener('resize', function () { build(); draw(performance.now()); });
   }
   starfield(document.getElementById('stars'), 2600, true);
-  starfield(document.getElementById('cardstars'), 1800, false);
-
-  // embers drifting up inside the card: something is cooking
-  (function () {
-    var c = document.getElementById('embers'), ctx = c.getContext('2d');
-    var dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], w, h;
-    var cols = ['220,235,255', '160,200,250', '255,170,140', '190,160,255'];
-    function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function spawn(initial) {
-      return {
-        x: Math.random() * w,
-        y: initial ? Math.random() * h : h * (0.3 + Math.random() * 0.75),
-        r: Math.random() * 0.8 + 0.25,
-        vy: -(Math.random() * 14 + 6),
-        vx: (Math.random() - 0.5) * 6,
-        life: 0, max: Math.random() * 5 + 4,
-        c: cols[(Math.random() * cols.length) | 0]
-      };
-    }
-    // pre-render one soft spark per colour, so each frame is just image draws
-    var sprites = {};
-    cols.forEach(function (col) {
-      var sc = document.createElement('canvas'); sc.width = sc.height = 32;
-      var sx = sc.getContext('2d'), g = sx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      g.addColorStop(0, 'rgba(255,255,255,1)');
-      g.addColorStop(0.15, 'rgba(' + col + ',1)');
-      g.addColorStop(1, 'rgba(' + col + ',0)');
-      sx.fillStyle = g; sx.fillRect(0, 0, 32, 32);
-      sprites[col] = sc;
-    });
-    size();
-    for (var i = 0; i < 45; i++) parts.push(spawn(true));
-    var last = null;
-    function tick(t) {
-      if (last === null) last = t;
-      var dt = Math.min(0.05, (t - last) / 1000); last = t;
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        p.life += dt; p.y += p.vy * dt; p.x += p.vx * dt + Math.sin((t / 700) + i) * 0.15;
-        if (p.life > p.max || p.y < -10) { parts[i] = spawn(false); continue; }
-        var k = p.life / p.max, a = Math.sin(Math.PI * k) * 0.7, rr = p.r * 4;
-        ctx.globalAlpha = a;
-        ctx.drawImage(sprites[p.c], p.x - rr, p.y - rr, rr * 2, rr * 2);
-      }
-      if (!reduce) requestAnimationFrame(tick);
-    }
-    window.addEventListener('resize', size);
-    requestAnimationFrame(tick);
-  })();
 })();
 </script>
 </body>

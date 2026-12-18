@@ -1,4 +1,4 @@
-/* yvs.social — deep space showcase: grid and a sealed, glowing deck of void cards. Fixed, no scroll. */
+/* yvs.social — deep space with a glowing cursive line. Fixed, no scroll. */
 :root {
   --space: #070b14;
   --navy: #0f1b2d;
@@ -7,8 +7,6 @@
   --ice-2: #8fc3ec;
   --green: #3ddc84;
   --line: rgba(220, 235, 255, 0.09);
-  --card-w: min(380px, 78vw);
-  --card-h: calc(var(--card-w) * 1.36);
 }
 
 * { box-sizing: border-box; }
@@ -44,257 +42,43 @@ body {
 .nebula--coral  { width: 55vw; height: 55vh; right: -18vw; bottom: -20vh; background: rgba(232, 108, 88, 0.22); }
 .nebula--violet { width: 40vw; height: 40vh; left: 5vw; bottom: -15vh; background: rgba(120, 90, 200, 0.16); }
 
-/* ---------- layout grid ---------- */
-.grid { position: fixed; inset: 0; pointer-events: none; }
-.g { position: absolute; background: var(--line); }
-.g-v { top: 0; bottom: 0; width: 1px; }
-.g-h { left: 0; right: 0; height: 1px; }
-.g-v1 { left: 4.5vw; }
-.g-v4 { right: 4.5vw; }
-.g-v2 { left: calc(50% - var(--card-w) / 2); }
-.g-v3 { left: calc(50% + var(--card-w) / 2); }
-.g-h1 { top: calc(50% - var(--card-h) / 2); }
-.g-h2 { top: calc(50% + var(--card-h) / 2); }
-
-/* ---------- card ---------- */
-.stage { position: fixed; inset: 0; display: grid; place-items: center; }
-.deck {
-  position: relative;
-  width: var(--card-w);
-  height: var(--card-h);
-  z-index: 2;
-  animation: float 7s ease-in-out infinite;
+/* ---------- cursive line ---------- */
+.stage { position: fixed; inset: 0; display: grid; place-items: center; padding: 0 6vw; }
+.script {
+  margin: 0;
+  font-family: "Sacramento", "Snell Roundhand", cursive;
+  font-weight: 400;
+  font-size: clamp(56px, 11vw, 168px);
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  color: #f2f7ff;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.55),
+    0 0 22px rgba(170, 205, 255, 0.55),
+    0 0 60px rgba(120, 160, 255, 0.35),
+    0 0 120px rgba(200, 140, 255, 0.2);
+  animation: reveal 2.4s cubic-bezier(0.22, 1, 0.36, 1) both, glow 6s 2.4s ease-in-out infinite;
 }
-.card { position: absolute; inset: 0; }
-.card { z-index: 6; }
-
-/* ---------- sealed deck: thickness, seal strip, emblem ---------- */
-.deck { --t: 18px; }
-.side { position: absolute; z-index: 5; overflow: hidden; }
-/* right edge: many stacked card edges */
-.side--right {
-  left: 100%; top: 0;
-  width: var(--t); height: 100%;
-  transform-origin: left top;
-  transform: skewY(45deg);
-  background:
-    repeating-linear-gradient(90deg, rgba(210, 225, 255, 0.16) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #11151e, #07090d);
-  box-shadow: inset -1px 0 0 rgba(220, 235, 255, 0.35), 10px 20px 40px rgba(0, 0, 0, 0.55);
+.script__when { white-space: nowrap; }
+.script__at { font-size: 0.8em; opacity: 0.85; padding: 0 0.04em; }
+@keyframes reveal {
+  from { opacity: 0; filter: blur(14px); letter-spacing: 0.08em; }
+  to   { opacity: 1; filter: blur(0);    letter-spacing: 0; }
 }
-/* bottom edge */
-.side--bottom {
-  left: 0; top: 100%;
-  width: 100%; height: var(--t);
-  transform-origin: left top;
-  transform: skewX(45deg);
-  background:
-    repeating-linear-gradient(180deg, rgba(210, 225, 255, 0.16) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, #0b0e15, #05070a);
-  box-shadow: inset 0 -1px 0 rgba(220, 235, 255, 0.35), 0 24px 40px rgba(0, 0, 0, 0.6);
+@keyframes glow {
+  50% {
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.7),
+      0 0 30px rgba(170, 205, 255, 0.7),
+      0 0 80px rgba(120, 160, 255, 0.45),
+      0 0 150px rgba(200, 140, 255, 0.28);
+  }
 }
-/* glints running along the edges */
-.side::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--dir, 180deg), transparent 0%, rgba(200, 225, 255, 0.5) 50%, transparent 100%);
-  background-size: 100% 300%;
-  mix-blend-mode: screen;
-  animation: edge 6s ease-in-out infinite;
-}
-.side--bottom::after { --dir: 90deg; background-size: 300% 100%; animation-name: edge-x; animation-delay: -3s; }
-@keyframes edge   { 0% { background-position: 0 130%; } 60%, 100% { background-position: 0 -30%; } }
-@keyframes edge-x { 0% { background-position: 130% 0; } 60%, 100% { background-position: -30% 0; } }
-
-/* seal strip wrapping across the deck and over the edge */
-.band {
-  position: absolute;
-  z-index: 7;
-  left: 0; right: 0;
-  top: calc(50% - var(--band, 34px) / 2);
-  height: var(--band, 34px);
-  background: linear-gradient(180deg, rgba(14, 18, 28, 0.92), rgba(6, 8, 13, 0.95));
-  border-top: 1px solid rgba(200, 225, 255, 0.35);
-  border-bottom: 1px solid rgba(200, 225, 255, 0.35);
-  box-shadow: 0 0 18px rgba(140, 180, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-.band--side { left: 0; right: 0; border-left: 0; box-shadow: none; filter: brightness(0.7); }
-
-/* round emblem sealing the strip */
-.seal {
-  position: absolute;
-  z-index: 8;
-  left: 50%; top: 50%;
-  width: calc(var(--band, 34px) * 2.1);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #1a2030 0%, #07090e 70%);
-  box-shadow:
-    0 0 0 1px rgba(200, 225, 255, 0.45),
-    0 0 24px rgba(150, 190, 255, 0.35),
-    inset 0 2px 6px rgba(255, 255, 255, 0.08),
-    inset 0 -6px 12px rgba(0, 0, 0, 0.6);
-  animation: seal 5s ease-in-out infinite;
-}
-.seal__ring {
-  position: absolute;
-  inset: 18%;
-  border-radius: 50%;
-  padding: 1.5px;
-  background: conic-gradient(from var(--spin),
-    rgba(200, 225, 255, 0.1) 0deg, rgba(200, 225, 255, 0.95) 60deg, rgba(160, 130, 255, 0.6) 120deg,
-    rgba(200, 225, 255, 0.1) 180deg, rgba(255, 170, 140, 0.8) 260deg, rgba(200, 225, 255, 0.1) 330deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: spin 4s linear infinite reverse;
-}
-@keyframes seal { 50% { box-shadow: 0 0 0 1px rgba(200, 225, 255, 0.6), 0 0 36px rgba(150, 190, 255, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.08), inset 0 -6px 12px rgba(0, 0, 0, 0.6); } }
-
-.card__inner {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: radial-gradient(ellipse 80% 60% at 50% 45%, #07090f 0%, #030407 60%, #010102 100%);
-  box-shadow:
-    inset 0 0 60px rgba(120, 150, 220, 0.08),
-    inset 0 0 2px rgba(220, 235, 255, 0.15),
-    0 0 0 1px rgba(220, 235, 255, 0.06),
-    0 40px 80px -20px rgba(0, 0, 0, 0.8),
-    0 20px 40px rgba(0, 0, 0, 0.45);
-}
-.card__inner canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; }
-
-/* ---------- mystery card ---------- */
-@keyframes float { 50% { transform: translateY(-8px); } }
-
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
-
-#embers { opacity: 1 !important; z-index: 2; }
-
-.halo, .core, .seam, .sheen, .ghost, .flare, .beam, .rim { position: absolute; pointer-events: none; }
-
-/* light building up inside */
-.core {
-  left: var(--sx); top: var(--sy);
-  width: 120%; aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle,
-    rgba(200, 225, 255, 0.42) 0%,
-    rgba(120, 165, 235, 0.22) 22%,
-    rgba(150, 110, 230, 0.10) 40%,
-    transparent 62%);
-  animation: brew 5s ease-in-out infinite;
-}
-.core--hot {
-  width: 46%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(210, 230, 255, 0.45) 25%, rgba(255, 170, 140, 0.10) 55%, transparent 70%);
-  filter: blur(6px);
-  animation: simmer 2.6s ease-in-out infinite;
-}
-@keyframes brew   { 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.8; } }
-@keyframes simmer {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
-  35%      { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
-  60%      { transform: translate(-50%, -50%) scale(0.98); opacity: 0.85; }
-}
-
-.halo {
-  left: var(--sx); top: var(--sy);
-  width: 118%; aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 6px solid rgba(160, 190, 230, 0.07);
-  box-shadow: 0 0 24px rgba(160, 190, 230, 0.08), inset 0 0 24px rgba(160, 190, 230, 0.06);
-  animation: halo 9s linear infinite;
-}
-@keyframes halo { 50% { border-color: rgba(160, 190, 230, 0.13); } }
-
-/* a hairline of light, like the card is about to split open */
-.seam {
-  left: 8%; right: 8%;
-  top: var(--sy);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(220, 235, 255, 0.9) 50%, transparent);
-  box-shadow: 0 0 12px rgba(200, 225, 255, 0.8), 0 0 30px rgba(140, 190, 240, 0.5);
-  animation: crack 5s ease-in-out infinite;
-}
-@keyframes crack { 0%, 100% { opacity: 0.35; transform: scaleX(0.7); } 50% { opacity: 1; transform: scaleX(1); } }
-
-/* a slow glint sweeping across the surface */
-.sheen {
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.07) 48%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.07) 52%, transparent 65%);
-  background-size: 300% 100%;
-  animation: sheen 7s ease-in-out infinite;
-}
-@keyframes sheen { 0% { background-position: 130% 0; } 55%, 100% { background-position: -30% 0; } }
-
-.ghost { border-radius: 50%; }
-.ghost--1 { left: calc(var(--sx) + 22%); top: calc(var(--sy) + 13%); width: 4%; aspect-ratio: 1; background: rgba(200, 220, 255, 0.1); }
-.ghost--2 { left: calc(var(--sx) + 31%); top: calc(var(--sy) + 15%); width: 12%; aspect-ratio: 1; border: 1px solid rgba(200, 220, 255, 0.14); }
-.ghost--3 { left: calc(var(--sx) - 38%); top: calc(var(--sy) - 12%); width: 2.6%; aspect-ratio: 1; background: rgba(200, 220, 255, 0.12); }
-
-/* glowing rim that travels around the card */
-@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.rim {
-  inset: -1px;
-  z-index: 4;
-  padding: 1.5px;
-  background: conic-gradient(from var(--spin),
-    rgba(200, 225, 255, 0.05) 0deg,
-    rgba(200, 225, 255, 0.95) 40deg,
-    rgba(160, 130, 255, 0.6) 80deg,
-    rgba(200, 225, 255, 0.05) 140deg,
-    rgba(200, 225, 255, 0.05) 180deg,
-    rgba(255, 170, 140, 0.8) 230deg,
-    rgba(200, 225, 255, 0.95) 270deg,
-    rgba(200, 225, 255, 0.05) 330deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: spin 6s linear infinite;
-}
-.rim--glow {
-  inset: -30px;
-  z-index: 0;
-  padding: 0;
-  -webkit-mask: none;
-  mask: none;
-  filter: blur(22px);
-  opacity: 0.55;
-}
-@keyframes spin { to { --spin: 360deg; } }
-
-/* solar streak across the screen */
-.flare {
-  left: 50%; top: var(--sy);
-  width: 160vw; height: 2px;
-  transform: translate(-50%, -50%);
-  z-index: 5;
-  background: linear-gradient(90deg, transparent 0%, rgba(170, 205, 245, 0.08) 20%, rgba(200, 225, 255, 0.55) 44%, #fff 50%, rgba(200, 225, 255, 0.55) 56%, rgba(170, 205, 245, 0.08) 80%, transparent 100%);
-  filter: blur(0.4px);
-  animation: streak 5s ease-in-out infinite;
-}
-.beam {
-  left: var(--sx); top: var(--sy);
-  width: 1px; height: 70%;
-  transform: translate(-50%, -50%);
-  z-index: 5;
-  background: linear-gradient(180deg, transparent, rgba(200, 225, 255, 0.35) 45%, rgba(200, 225, 255, 0.35) 55%, transparent);
-  animation: streak 5s ease-in-out infinite;
-}
-@keyframes streak { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
 @media (max-width: 640px) {
-  :root { --card-w: min(300px, 70vw); }
-  .deck { --t: 13px; --band: 26px; }
+  .script { font-size: clamp(60px, 23vw, 112px); white-space: normal; line-height: 1.1; }
+  .script__when { display: block; font-size: 0.72em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
