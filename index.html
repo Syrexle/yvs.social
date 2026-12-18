@@ -61,6 +61,7 @@
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var addRipple = function () {};
 
   function starfield(canvas, density, twinkle) {
     var ctx = canvas.getContext('2d'), stars = [], dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -116,7 +117,50 @@
     }
     size();
     for (var i = 0; i < 45; i++) parts.push(spawn(true));
-    var last = null;
+    var last = null, waves = [];
+    // tap ripples: expanding rings like a drop on dark water
+    addRipple = function (x, y) {
+      waves.push({ x: x, y: y, age: 0 });
+      if (waves.length > 6) waves.shift();
+      if (reduce) requestAnimationFrame(tick);
+    };
+    function drawWaves(dt) {
+      var SPEED = Math.max(w, h) * 0.55, LIFE = 2.2;
+      for (var j = waves.length - 1; j >= 0; j--) {
+        var wv = waves[j];
+        wv.age += dt;
+        if (wv.age > LIFE) { waves.splice(j, 1); continue; }
+        var fade = 1 - wv.age / LIFE;
+        // soft light where the finger touched
+        var gl = ctx.createRadialGradient(wv.x, wv.y, 0, wv.x, wv.y, 60);
+        gl.addColorStop(0, 'rgba(190,215,255,' + (0.22 * fade * fade) + ')');
+        gl.addColorStop(1, 'rgba(190,215,255,0)');
+        ctx.fillStyle = gl;
+        ctx.beginPath(); ctx.arc(wv.x, wv.y, 60, 0, Math.PI * 2); ctx.fill();
+        // three trailing rings
+        for (var n = 0; n < 3; n++) {
+          var rad = (wv.age - n * 0.16) * SPEED;
+          if (rad <= 0) continue;
+          var a = fade * fade * (0.42 - n * 0.11);
+          ctx.lineWidth = 1.4 - n * 0.3;
+          ctx.strokeStyle = 'rgba(200,222,255,' + a + ')';
+          ctx.shadowColor = 'rgba(150,190,255,' + a + ')';
+          ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(wv.x, wv.y, rad, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+        // nudge sparks outward as the front ring passes them
+        var front = wv.age * SPEED;
+        for (var q = 0; q < parts.length; q++) {
+          var pp = parts[q], dx = pp.x - wv.x, dy = pp.y - wv.y, dd = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (Math.abs(dd - front) < 18) {
+            var push = 40 * fade * dt * 10;
+            pp.x += dx / dd * push; pp.y += dy / dd * push;
+          }
+        }
+      }
+      return waves.length > 0;
+    }
     function tick(t) {
       if (last === null) last = t;
       var dt = Math.min(0.05, (t - last) / 1000); last = t;
@@ -135,15 +179,16 @@
         ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2); ctx.fill();
       }
-      if (!reduce) requestAnimationFrame(tick);
+      var rippling = drawWaves(dt);
+      if (!reduce || rippling) requestAnimationFrame(tick); else last = null;
     }
     window.addEventListener('resize', size);
     requestAnimationFrame(tick);
   })();
 
-  // tilt: follow the cursor on desktop, lean toward a tap on touch
+  // desktop: tilt toward the cursor. touch: tapping ripples the card like water
   (function () {
-    var card = document.getElementById('card'), MAX = 14, timer = null;
+    var card = document.getElementById('card'), inner = card.querySelector('.card__inner'), MAX = 14;
     function set(x, y) {
       card.style.setProperty('--ry', (x * MAX).toFixed(2) + 'deg');
       card.style.setProperty('--rx', (-y * MAX).toFixed(2) + 'deg');
@@ -164,10 +209,9 @@
     card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rest(); });
     card.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse') return;
-      card.classList.add('is-tilting');
-      var p = rel(e); set(p[0], p[1]);
-      clearTimeout(timer);
-      timer = setTimeout(rest, 650);
+      var r = inner.getBoundingClientRect();
+      addRipple(e.clientX - r.left, e.clientY - r.top);
+      card.classList.remove('is-rippling'); void card.offsetWidth; card.classList.add('is-rippling');
     });
   })();
 })();

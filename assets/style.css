@@ -76,6 +76,11 @@ body {
   will-change: transform;
 }
 .card.is-tilting .tilt { transition: transform 0.18s ease-out; }
+/* a tap dips the card slightly, like touching a water surface */
+.card.is-rippling .card__inner { animation: dip 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.card.is-rippling .rim--glow { animation: spin 6s linear infinite, swell 1.2s ease-out; }
+@keyframes dip { 0% { transform: scale(1); } 18% { transform: scale(0.985); } 45% { transform: scale(1.004); } 100% { transform: scale(1); } }
+@keyframes swell { 0% { opacity: 0.55; } 20% { opacity: 0.95; } 100% { opacity: 0.55; } }
 .card__inner {
   position: absolute;
   inset: 0;
@@ -218,7 +223,6 @@ body {
 
 @media (max-width: 640px) {
   :root { --card-w: min(300px, 74vw); }
-  .tilt { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
