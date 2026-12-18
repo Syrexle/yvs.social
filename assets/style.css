@@ -1,80 +1,148 @@
-/* yvs.social — night sky with northern lights. Fixed, no scroll. */
 :root {
-  --space: #070b14;
-  --navy: #0f1b2d;
-  --navy-2: #13233b;
-  --ice: #cfe6fb;
-  --ice-2: #8fc3ec;
-  --green: #3ddc84;
-  --line: rgba(220, 235, 255, 0.09);
+  --teal: #027f82;
+  --black: #000;
+  --grey: #c0c0c0;
+  --grey-light: #dfdfdf;
+  --grey-dark: #808080;
+  --blue-deep: #0a1f9e;
+  --blue: #1d5cff;
+  --chrome: #9fc8ff;
+  --lime: #7cfc00;
+  --cyan: #19e3ff;
+  --pixel: "VT323", "Lucida Console", "Courier New", ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
 
-html, body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
-  background: var(--space);
-}
+html, body { margin: 0; }
+
 body {
-  position: fixed;
-  inset: 0;
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-  color: #e9f1ff;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--pixel);
+  font-size: 20px;
+  line-height: 1.3;
+  -webkit-font-smoothing: none;
 }
 
-/* ---------- sky ---------- */
-.sky {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 120% 70% at 50% 110%, #0b2a2c 0%, transparent 60%),
-    linear-gradient(180deg, #03060d 0%, #061021 45%, #0a1a2a 80%, #0c1f26 100%);
-}
-.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* ---------- aurora ---------- */
-#aurora {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  mix-blend-mode: screen;
-  filter: blur(4px) saturate(1.15);
+/* ---------- desktop ---------- */
+.desktop {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px 40px;
 }
 
-/* broad glow the ribbons sit in */
-.aurora__haze {
-  position: absolute;
-  left: 10%; right: 10%;
-  top: 15%; height: 60%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 70%, rgba(60, 255, 170, 0.26), rgba(90, 120, 255, 0.12) 50%, transparent 72%);
-  filter: blur(40px);
-  animation: haze 12s ease-in-out infinite;
-}
-@keyframes haze { 50% { opacity: 0.6; transform: scale(1.08); } }
+.hero { margin: 0; line-height: 0; }
 
-/* dark land glow at the bottom so the lights have a horizon */
-.horizon {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 22%;
-  background: linear-gradient(180deg, transparent, rgba(2, 6, 10, 0.85) 70%, #02050a);
+.logo {
+  display: block;
+  width: min(560px, 100vw);
+  height: auto;
+  /* the artwork has a teal border that matches the page; tighten it */
+  margin: -4% 0 -8%;
 }
 
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+/* ---------- window chrome ---------- */
+.window {
+  position: relative;
+  width: min(460px, 100%);
+  background: var(--grey);
+  border: 2px solid;
+  border-color: var(--grey-light) var(--black) var(--black) var(--grey-light);
+  box-shadow:
+    inset -2px -2px 0 var(--grey-dark),
+    inset 2px 2px 0 #fff,
+    6px 6px 0 rgba(0, 0, 0, 0.4);
+  padding: 4px;
 }
 
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 4px 0 8px;
+  background: linear-gradient(90deg, var(--blue-deep) 0%, var(--blue) 70%, #5fb4ff 100%);
+  color: #fff;
+  font-size: 21px;
+}
+.titlebar__icon { color: var(--cyan); }
+.titlebar__text { flex: 1; }
+.titlebar__buttons { display: flex; gap: 3px; }
+.btn-chrome {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  background: var(--grey);
+  color: var(--black);
+  font-size: 18px;
+  line-height: 1;
+  border: 2px solid;
+  border-color: #fff var(--black) var(--black) #fff;
+}
+
+.window__body {
+  margin: 8px 4px 4px;
+  padding: 18px 16px 16px;
+  background: var(--black);
+  border: 2px solid;
+  border-color: var(--grey-dark) #fff #fff var(--grey-dark);
+  text-align: center;
+}
+
+.tagline {
+  margin: 0 0 12px;
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--chrome);
+  text-shadow: 2px 2px 0 var(--blue-deep);
+}
+
+.status { margin: 0; font-size: 22px; color: #fff; }
+.status strong {
+  color: var(--lime);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: normal;
+}
+
+.cursor { color: var(--lime); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- taskbar ---------- */
+.taskbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px;
+  background: var(--grey);
+  border-top: 2px solid #fff;
+  color: var(--black);
+  font-size: 20px;
+}
+.taskbar__start,
+.taskbar__tray { padding: 1px 10px; border: 2px solid; }
+.taskbar__start { border-color: #fff var(--black) var(--black) #fff; }
+.taskbar__start span { color: var(--blue); }
+.taskbar__tray { border-color: var(--grey-dark) #fff #fff var(--grey-dark); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 600px) {
+  .desktop { padding: 0 12px 28px; }
+  .logo { margin: -2% 0 -6%; }
+  .tagline { font-size: 24px; }
+  .status { font-size: 20px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  .cursor { animation: none; }
 }
