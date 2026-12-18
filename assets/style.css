@@ -1,4 +1,4 @@
-/* yvs.social — deep space showcase: grid and a glowing mystery card that tilts. Fixed, no scroll. */
+/* yvs.social — deep space showcase: grid and a glowing deck of void cards. Fixed, no scroll. */
 :root {
   --space: #070b14;
   --navy: #0f1b2d;
@@ -58,24 +58,41 @@ body {
 
 /* ---------- card ---------- */
 .stage { position: fixed; inset: 0; display: grid; place-items: center; }
-.card {
+.deck {
   position: relative;
   width: var(--card-w);
   height: var(--card-h);
   z-index: 2;
-  perspective: 900px;
-  cursor: grab;
-  -webkit-tap-highlight-color: transparent;
+  animation: float 7s ease-in-out infinite;
 }
-.tilt {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+.card, .sheet { position: absolute; inset: 0; }
+.card { z-index: 6; }
+
+/* the pile underneath: same black void, loosely stacked */
+.sheet {
+  background: radial-gradient(ellipse 80% 60% at 50% 45%, #07090f 0%, #030407 60%, #010102 100%);
+  box-shadow:
+    inset 0 0 50px rgba(120, 150, 220, 0.07),
+    inset 0 0 2px rgba(220, 235, 255, 0.12),
+    0 24px 50px -16px rgba(0, 0, 0, 0.75);
+  animation: drift 9s ease-in-out infinite;
 }
-.card.is-tilting .tilt { transition: transform 0.18s ease-out; }
+.sheet--1 { z-index: 2; --r: -8deg;  --x: -18px; --y: 14px;  animation-delay: -1s; }
+.sheet--2 { z-index: 3; --r: 6deg;   --x: 20px;  --y: 8px;   animation-delay: -4s; }
+.sheet--3 { z-index: 4; --r: -3.5deg; --x: -8px; --y: -6px;  animation-delay: -6s; }
+.sheet--4 { z-index: 5; --r: 2.5deg; --x: 10px;  --y: 4px;   animation-delay: -2.5s; }
+.sheet { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+@keyframes drift {
+  0%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  50%      { transform: translate(calc(var(--x) * 1.15), calc(var(--y) * 1.15)) rotate(calc(var(--r) * 1.2)); }
+}
+/* each card's glint runs at its own pace and phase */
+.sheet .rim { opacity: 0.7; }
+.sheet--1 .rim { animation-duration: 8s;   animation-delay: -2s; }
+.sheet--2 .rim { animation-duration: 7s;   animation-delay: -5s; animation-direction: reverse; }
+.sheet--3 .rim { animation-duration: 9.5s; animation-delay: -1s; }
+.sheet--4 .rim { animation-duration: 6.5s; animation-delay: -3.5s; animation-direction: reverse; }
+
 .card__inner {
   position: absolute;
   inset: 0;
@@ -91,7 +108,6 @@ body {
 .card__inner canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; }
 
 /* ---------- mystery card ---------- */
-.card { --sx: 50%; --sy: 46%; animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
 .sr-only {
@@ -186,7 +202,7 @@ body {
   animation: spin 6s linear infinite;
 }
 .rim--glow {
-  inset: -14px;
+  inset: -30px;
   z-index: 0;
   padding: 0;
   -webkit-mask: none;

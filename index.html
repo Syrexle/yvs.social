@@ -46,9 +46,15 @@
 <h1 class="sr-only">yvs.social</h1>
 
 <main class="stage">
-  <div class="card" id="card" aria-hidden="true">
-    <div class="tilt">
-      <span class="rim rim--glow"></span>
+  <div class="deck" aria-hidden="true">
+    <span class="rim rim--glow"></span>
+    <!-- cards underneath: same void, each with its own travelling glint -->
+    <div class="sheet sheet--1"><span class="rim"></span></div>
+    <div class="sheet sheet--2"><span class="rim"></span></div>
+    <div class="sheet sheet--3"><span class="rim"></span></div>
+    <div class="sheet sheet--4"><span class="rim"></span></div>
+    <!-- top card -->
+    <div class="card">
       <div class="card__inner">
         <canvas id="cardstars"></canvas>
         <canvas id="embers"></canvas>
@@ -145,29 +151,6 @@
     }
     window.addEventListener('resize', size);
     requestAnimationFrame(tick);
-  })();
-
-  // desktop only: tilt toward the cursor
-  (function () {
-    var card = document.getElementById('card'), MAX = 14;
-    function set(x, y) {
-      card.style.setProperty('--ry', (x * MAX).toFixed(2) + 'deg');
-      card.style.setProperty('--rx', (-y * MAX).toFixed(2) + 'deg');
-    }
-    function rel(e) {
-      var r = card.getBoundingClientRect();
-      return [
-        Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)),
-        Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2))
-      ];
-    }
-    function rest() { card.classList.remove('is-tilting'); set(0, 0); }
-    card.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      card.classList.add('is-tilting');
-      var p = rel(e); set(p[0], p[1]);
-    });
-    card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rest(); });
   })();
 })();
 </script>
