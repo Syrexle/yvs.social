@@ -56,19 +56,10 @@
     <span class="rim rim--glow"></span>
     <div class="card__inner">
       <canvas id="cardstars"></canvas>
-      <span class="halo"></span>
-      <span class="core"></span>
-      <span class="core core--hot"></span>
-      <span class="seam"></span>
       <canvas id="embers"></canvas>
       <span class="sheen"></span>
-      <span class="ghost ghost--1"></span>
-      <span class="ghost ghost--2"></span>
-      <span class="ghost ghost--3"></span>
     </div>
     <span class="rim"></span>
-    <span class="flare"></span>
-    <span class="beam"></span>
   </div>
 </main>
 
@@ -119,8 +110,8 @@
     function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function spawn(initial) {
       return {
-        x: w / 2 + (Math.random() + Math.random() - 1) * w * 0.38,
-        y: initial ? Math.random() * h : h * (0.5 + Math.random() * 0.35),
+        x: Math.random() * w,
+        y: initial ? Math.random() * h : h * (0.3 + Math.random() * 0.75),
         r: Math.random() * 0.8 + 0.25,
         vy: -(Math.random() * 14 + 6),
         vx: (Math.random() - 0.5) * 6,

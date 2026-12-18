@@ -82,13 +82,15 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(ellipse 90% 70% at 50% 46%, #0a0d14 0%, #04060a 70%, #020305 100%);
+  background: radial-gradient(ellipse 80% 60% at 50% 45%, #07090f 0%, #030407 60%, #010102 100%);
   box-shadow:
+    inset 0 0 60px rgba(120, 150, 220, 0.08),
+    inset 0 0 2px rgba(220, 235, 255, 0.15),
     0 0 0 1px rgba(220, 235, 255, 0.06),
     0 40px 80px -20px rgba(0, 0, 0, 0.8),
     0 20px 40px rgba(0, 0, 0, 0.45);
 }
-.card__inner canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.7; }
+.card__inner canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; }
 
 /* ---------- mystery card ---------- */
 .card { --sx: 50%; --sy: 46%; animation: float 7s ease-in-out infinite; }
