@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YV$ · Exclusive social and networking for people who make money online</title>
+<title>YV$</title>
 <meta name="description" content="YV$ is an exclusive, curated social and networking space for people who make money on the internet. Coming soon.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://yvs.social/">
@@ -25,104 +25,71 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Silkscreen:wght@700&family=VT323&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<!-- reusable monoline shapes -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="star4" viewBox="0 0 100 100">
       <path d="M50 0C53 37 63 47 100 50C63 53 53 63 50 100C47 63 37 53 0 50C37 47 47 37 50 0Z" fill="currentColor"/>
     </symbol>
-    <symbol id="globe" viewBox="-52 -52 104 104">
-      <g fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke">
-        <circle r="48"/>
-        <ellipse rx="48" ry="8" cy="-24" transform="scale(.866 1)"/>
-        <ellipse rx="48" ry="10"/>
-        <ellipse rx="48" ry="8" cy="24" transform="scale(.866 1)"/>
-        <line y1="-48" y2="48"/>
-        <ellipse ry="48" rx="16"><animate attributeName="rx" values="48;0;48" dur="8s" repeatCount="indefinite"/></ellipse>
-        <ellipse ry="48" rx="32"><animate attributeName="rx" values="32;0;48;32" keyTimes="0;.333;.833;1" dur="8s" repeatCount="indefinite"/></ellipse>
-        <ellipse ry="48" rx="0"><animate attributeName="rx" values="0;48;0" dur="8s" repeatCount="indefinite"/></ellipse>
-      </g>
-    </symbol>
-    <symbol id="orbit" viewBox="-52 -52 104 104">
-      <g fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke">
-        <ellipse rx="48" ry="15"/>
-        <ellipse rx="48" ry="15" transform="rotate(60)"/>
-        <ellipse rx="48" ry="15" transform="rotate(120)"/>
-      </g>
-      <circle r="6" fill="currentColor"/>
-    </symbol>
-    <symbol id="crosshair" viewBox="-52 -52 104 104">
-      <g fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke">
-        <circle r="44"/><circle r="24"/>
-        <line x1="-52" x2="52"/><line y1="-52" y2="52"/>
-      </g>
-      <circle r="6" fill="currentColor"/>
-    </symbol>
-    <symbol id="rings" viewBox="-52 -52 104 104">
-      <g fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke">
-        <circle r="48"/><circle r="39"/><circle r="30"/><circle r="21"/><circle r="12"/>
-        <path d="M-48 0A48 48 0 0 1 48 0" stroke-dasharray="2 4"/>
-      </g>
-      <circle r="4" fill="currentColor"/>
-    </symbol>
-    <symbol id="starburst" viewBox="-52 -52 104 104">
-      <path fill="currentColor" d="M0-50L6-22 25-43 18-16 43-25 22-6 50 0 22 6 43 25 18 16 25 43 6 22 0 50-6 22-25 43-18 16-43 25-22 6-50 0-22-6-43-25-18-16-25-43-6-22Z"/>
-    </symbol>
-    <symbol id="bolt" viewBox="0 0 12 20">
-      <path d="M7 0h5L8 8h4L2 20l3-9H1z" fill="currentColor"/>
-    </symbol>
   </defs>
 </svg>
 
-<div class="crt">
-  <!-- the only "content": a screensaver -->
+<div class="screen">
   <h1 class="sr-only">YV$: exclusive, curated social and networking for people who make money on the internet. Coming soon.</h1>
 
-  <!-- faint y2k elements on the blank screen -->
-  <div class="layer" aria-hidden="true">
-    <p class="corner corner--tl">Exclusive <svg class="sep"><use href="#star4"/></svg> Curated <svg class="sep"><use href="#star4"/></svg> Online</p>
-    <p class="corner corner--tr"><span class="rec"></span>Screensaver.scr</p>
+  <!-- the logo -->
+  <div class="bouncer" id="bouncer" aria-hidden="true">
+    <svg class="logo" viewBox="48 -16 330 172">
+      <defs>
+        <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0"    stop-color="#ffffff"/>
+          <stop offset=".30"  stop-color="#d9efff"/>
+          <stop offset=".49"  stop-color="#7cc3ff"/>
+          <stop offset=".50"  stop-color="#1d5cff"/>
+          <stop offset=".78"  stop-color="#0a35c2"/>
+          <stop offset="1"    stop-color="#19e3ff"/>
+        </linearGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7cfc00"/>
+          <stop offset="1" stop-color="#19e3ff"/>
+        </linearGradient>
+        <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="letters">
+          <text x="200" y="118" text-anchor="middle" class="logo__type">yv$</text>
+        </clipPath>
+      </defs>
 
-    <svg class="el el-globe"><use href="#globe"/></svg>
-    <svg class="el el-rings"><use href="#rings"/></svg>
-    <svg class="el el-orbit"><use href="#orbit"/></svg>
-    <svg class="el el-cross"><use href="#crosshair"/></svg>
-    <svg class="el el-burst"><use href="#starburst"/></svg>
-    <svg class="el el-bolt"><use href="#bolt"/></svg>
-    <svg class="el star s1"><use href="#star4"/></svg>
-    <svg class="el star s2"><use href="#star4"/></svg>
-    <svg class="el star s3"><use href="#star4"/></svg>
-    <svg class="el star s4"><use href="#star4"/></svg>
-    <svg class="el star s5"><use href="#star4"/></svg>
+      <text x="200" y="118" text-anchor="middle" class="logo__type logo__rim">yv$</text>
+      <text x="200" y="118" text-anchor="middle" class="logo__type logo__fill">yv$</text>
+      <!-- glass highlight, 2005 gel style -->
+      <g clip-path="url(#letters)">
+        <rect x="0" y="-10" width="400" height="70" fill="url(#shine)" opacity=".55"/>
+      </g>
 
-    <!-- visualiser along the bottom -->
-    <div class="viz">
-      <div class="viz__eq" id="eq"></div>
-      <svg class="viz__sine" viewBox="0 0 400 40" preserveAspectRatio="none">
-        <path d="M0 20C25 4 50 4 75 20S125 36 150 20 200 4 225 20 275 36 300 20 350 4 375 20 425 36 450 20 500 4 525 20 575 36 600 20 650 4 675 20 725 36 750 20 800 4 825 20">
-          <animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="4s" repeatCount="indefinite"/>
-        </path>
-      </svg>
-      <div class="viz__bars">
-        <span class="b-ticks"></span><span class="b-hatch"></span><span class="b-check"></span>
-      </div>
+      <use class="logo__spark" href="#star4" x="338" y="-14" width="34" height="34"/>
+      <use class="logo__spark logo__spark--sm" href="#star4" x="358" y="22" width="13" height="13"/>
+    </svg>
+  </div>
+
+  <!-- visualiser -->
+  <div class="viz" aria-hidden="true">
+    <div class="viz__eq" id="eq"></div>
+    <svg class="viz__sine" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 20C25 4 50 4 75 20S125 36 150 20 200 4 225 20 275 36 300 20 350 4 375 20 425 36 450 20 500 4 525 20 575 36 600 20 650 4 675 20 725 36 750 20 800 4 825 20">
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-300 0" dur="4s" repeatCount="indefinite"/>
+      </path>
+    </svg>
+    <div class="viz__bars">
+      <span class="b-ticks"></span><span class="b-hatch"></span><span class="b-check"></span>
     </div>
   </div>
-
-  <!-- bouncing logo -->
-  <div class="bouncer" id="bouncer" aria-hidden="true">
-    <span class="bouncer__mark">YV$</span>
-    <span class="bouncer__sub">coming soon</span>
-  </div>
-
-  <div class="scanlines" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
 </div>
 
 <footer class="taskbar" aria-hidden="true">
@@ -136,12 +103,10 @@
 
 <script>
 (function () {
-  // clock
   var clock = document.getElementById('clock');
   function tick() { clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
   tick(); setInterval(tick, 15000);
 
-  // equaliser bars
   var eq = document.getElementById('eq');
   var n = window.innerWidth < 640 ? 24 : 48;
   for (var i = 0; i < n; i++) {
@@ -154,26 +119,19 @@
   // bouncing logo, old-school screensaver style
   var el = document.getElementById('bouncer');
   var screen = el.parentElement;
-  var colors = ['#7cfc00', '#19e3ff', '#5fb4ff', '#ffffff', '#1d5cff'];
+  var viz = document.querySelector('.viz');
+  var colors = ['#7cfc00', '#19e3ff', '#ffffff', '#5fb4ff'];
   var ci = 0;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var x = 0, y = 0, vx = 1, vy = 1, last = null;
 
   function bounds() {
-    return { w: screen.clientWidth - el.offsetWidth, h: screen.clientHeight - el.offsetHeight };
+    var floor = screen.clientHeight - viz.offsetHeight - 24; // stay above the visualiser
+    return { w: screen.clientWidth - el.offsetWidth, h: floor - el.offsetHeight };
   }
-  function speed() { return Math.max(70, Math.min(140, screen.clientWidth / 9)); } // px per second
-
+  function speed() { return Math.max(60, Math.min(120, screen.clientWidth / 10)); }
   function place() { el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }
-
-  function hit(corner) {
-    ci = (ci + 1) % colors.length;
-    el.style.setProperty('--edge', colors[ci]);
-    if (corner) {
-      el.classList.remove('corner-hit'); void el.offsetWidth; el.classList.add('corner-hit');
-    }
-  }
+  function hit() { ci = (ci + 1) % colors.length; el.style.setProperty('--edge', colors[ci]); }
 
   function start() {
     var b = bounds();
@@ -185,24 +143,20 @@
     place();
     requestAnimationFrame(step);
   }
-
   function step(t) {
     if (last === null) last = t;
     var dt = Math.min(0.05, (t - last) / 1000); last = t;
-    var b = bounds(), s = speed();
+    var b = bounds(), s = speed(), h = false;
     x += vx * s * dt; y += vy * s * dt;
-    var hx = false, hy = false;
-    if (x <= 0) { x = 0; vx = 1; hx = true; } else if (x >= b.w) { x = Math.max(0, b.w); vx = -1; hx = true; }
-    if (y <= 0) { y = 0; vy = 1; hy = true; } else if (y >= b.h) { y = Math.max(0, b.h); vy = -1; hy = true; }
-    if (hx || hy) hit(hx && hy);
+    if (x <= 0) { x = 0; vx = 1; h = true; } else if (x >= b.w) { x = Math.max(0, b.w); vx = -1; h = true; }
+    if (y <= 0) { y = 0; vy = 1; h = true; } else if (y >= b.h) { y = Math.max(0, b.h); vy = -1; h = true; }
+    if (h) hit();
     place();
     requestAnimationFrame(step);
   }
-
   window.addEventListener('resize', function () {
     var b = bounds(); x = Math.min(x, Math.max(0, b.w)); y = Math.min(y, Math.max(0, b.h)); place();
   });
-
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
 </script>
