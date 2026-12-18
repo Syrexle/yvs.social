@@ -43,21 +43,18 @@
   <span class="g g-h g-h1"></span><span class="g g-h g-h2"></span>
 </div>
 
-<!-- orbit arc -->
-<svg class="orbit" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M-80 1080 C 180 520, 560 160, 1100 70"/>
-</svg>
-
 <h1 class="sr-only">yvs.social</h1>
 
 <main class="stage">
-  <div class="card" aria-hidden="true">
-    <span class="rim rim--glow"></span>
-    <div class="card__inner">
-      <canvas id="cardstars"></canvas>
-      <canvas id="embers"></canvas>
+  <div class="card" id="card" aria-hidden="true">
+    <div class="tilt">
+      <span class="rim rim--glow"></span>
+      <div class="card__inner">
+        <canvas id="cardstars"></canvas>
+        <canvas id="embers"></canvas>
+      </div>
+      <span class="rim"></span>
     </div>
-    <span class="rim"></span>
   </div>
 </main>
 
@@ -142,6 +139,36 @@
     }
     window.addEventListener('resize', size);
     requestAnimationFrame(tick);
+  })();
+
+  // tilt: follow the cursor on desktop, lean toward a tap on touch
+  (function () {
+    var card = document.getElementById('card'), MAX = 14, timer = null;
+    function set(x, y) {
+      card.style.setProperty('--ry', (x * MAX).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-y * MAX).toFixed(2) + 'deg');
+    }
+    function rel(e) {
+      var r = card.getBoundingClientRect();
+      return [
+        Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)),
+        Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2))
+      ];
+    }
+    function rest() { card.classList.remove('is-tilting'); set(0, 0); }
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      card.classList.add('is-tilting');
+      var p = rel(e); set(p[0], p[1]);
+    });
+    card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') rest(); });
+    card.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      card.classList.add('is-tilting');
+      var p = rel(e); set(p[0], p[1]);
+      clearTimeout(timer);
+      timer = setTimeout(rest, 650);
+    });
   })();
 })();
 </script>
