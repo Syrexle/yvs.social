@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YV$ · Coming Soon</title>
-<meta name="description" content="YV$. Internet Money. Coming soon. Est. 2026.">
+<title>yv$ · Internet Money</title>
+<meta name="description" content="yv$. Internet Money. Est. 2026.">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://yvs.social/">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -13,27 +13,26 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yvs.social/">
-<meta property="og:title" content="YV$ · Coming Soon">
+<meta property="og:title" content="yv$">
 <meta property="og:description" content="Internet Money. Est. 2026.">
 <meta property="og:image" content="https://yvs.social/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="YV$ · Coming Soon">
+<meta name="twitter:title" content="yv$">
 <meta name="twitter:description" content="Internet Money. Est. 2026.">
 <meta name="twitter:image" content="https://yvs.social/assets/og-image.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <main class="wall">
-  <article class="poster" aria-label="YV$ coming soon poster">
+  <article class="poster" aria-label="yv$ poster">
 
-    <!-- the "photo": a blurred glossy $ in sky and sea tones -->
     <div class="photo" aria-hidden="true">
       <span class="photo__sun"></span>
       <span class="photo__glyph">$</span>
@@ -42,24 +41,38 @@
     <div class="paper" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
-    <!-- thin orbit lines -->
     <svg class="orbits" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
       <ellipse cx="120" cy="295" rx="125" ry="42" transform="rotate(18 120 295)"/>
       <ellipse cx="205" cy="280" rx="80" ry="40" transform="rotate(-28 205 280)"/>
     </svg>
 
-    <div class="pill">EST 2026</div>
+    <div class="sticker-est">EST 2026</div>
 
-    <div class="title">
-      <h1 class="wordmark">yv$</h1>
-    </div>
+    <h1 class="title">
+      <!--MARK-->
+      <svg class="mark" viewBox="-60 -40 680 410" role="img" aria-label="yv$ Internet Money">
+        <defs>
+          <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <circle cx="4.5" cy="4.5" r="1.7" fill="#ffffff" fill-opacity=".45"/>
+          </pattern>
+          <g id="yvs" transform="skewX(-8) translate(20 0)"><polygon points="18,48 0,12 50,40 80,48 112,112 140,48 170,40 186,6 202,48 136,186 104,232 26,252 70,214 86,182 60,152 12,152 44,118"/><polygon points="214,48 198,8 244,38 276,48 302,114 322,48 356,40 378,4 388,48 320,186 324,228 290,186 254,132 220,142 240,108"/><polygon points="420,40 568,20 538,84 474,84 474,96 534,96 558,124 542,186 386,198 414,140 500,140 500,128 424,128 398,96"/><polygon points="474,-4 490,22 490,212 478,242 464,212 464,22"/></g>
+          <text id="im" x="270" y="330" text-anchor="middle" textLength="560" lengthAdjust="spacingAndGlyphs">INTERNET MONEY</text>
+        </defs>
+        <!-- yv$ -->
+        <use href="#yvs" class="l-cream"/>
+        <use href="#im" class="t-cream"/>
+        <use href="#yvs" class="l-ink"/>
+        <use href="#yvs" class="l-fill"/>
+        <use href="#yvs" class="l-dots"/>
+        <g class="l-pins" transform="skewX(-8) translate(20 0)"><circle cx="0" cy="12" r="7"/><circle cx="186" cy="6" r="7"/><circle cx="198" cy="8" r="7"/><circle cx="378" cy="4" r="7"/><circle cx="568" cy="20" r="7"/><circle cx="386" cy="198" r="7"/><circle cx="26" cy="252" r="7"/><circle cx="324" cy="228" r="7"/><circle cx="12" cy="152" r="7"/><circle cx="220" cy="142" r="7"/><circle cx="474" cy="-4" r="7"/><circle cx="478" cy="242" r="7"/></g>
+        <!-- Internet Money -->
+        <use href="#im" class="t-shadow"/>
+        <use href="#im" class="t-ink"/>
+        <use href="#im" class="t-fill"/>
+      </svg>
+      <!--/MARK-->
+    </h1>
 
-    <div class="info">
-      <p class="big">Coming<br>Soon</p>
-      <p class="big">Internet<br>Money</p>
-    </div>
-
-    <!-- the bottom bar, kept from before -->
     <div class="foot" aria-hidden="true">
       <div class="foot__eq" id="eq"></div>
       <div class="foot__bars"><span class="b-ticks"></span><span class="b-hatch"></span><span class="b-check"></span></div>

@@ -153,59 +153,53 @@ body {
 }
 .orbits ellipse { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-/* ---------- type ---------- */
-.pill {
-  position: absolute;
-  top: 6cqw;
-  right: 6cqw;
-  padding: 1.6cqw 4.4cqw;
-  border: 0.35cqw solid var(--white);
-  border-radius: 50%;
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 5.4cqw;
-  letter-spacing: 0.04em;
-  line-height: 1;
+/* ---------- sticker type (palette placeholders: swap for brand colours) ---------- */
+:root {
+  --st-ink: #0b0b4a;      /* dark inner outline */
+  --st-cream: #fde9d2;    /* outer sticker outline, pins */
+  --st-ice: #a8e8f5;      /* yv$ fill */
+  --st-lilac: #c3a6ff;    /* Internet Money fill */
+  --st-shadow: #3b2a8f;   /* Internet Money depth */
 }
 
 .title {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 40%;
-  text-align: center;
-}
-.wordmark {
+  left: 4cqw;
+  right: 4cqw;
+  top: 31%;
   margin: 0;
-  font-family: var(--wide);
-  font-weight: 700;
-  font-size: 25cqw;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  transform: scaleX(1.12);
-  color: var(--white);
-  text-shadow: 0 0.6cqw 2cqw rgba(0, 0, 0, 0.25);
+  line-height: 0;
 }
+.mark { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 1.4cqw 2cqw rgba(0, 0, 0, 0.35)); }
 
-.info {
+.l-cream  { fill: var(--st-cream); stroke: var(--st-cream); stroke-width: 40; stroke-linejoin: round; }
+.l-ink    { fill: var(--st-ink);   stroke: var(--st-ink);   stroke-width: 14; stroke-linejoin: miter; stroke-miterlimit: 8; }
+.l-fill   { fill: var(--st-ice); }
+.l-dots   { fill: url(#dots); }
+.l-pins circle { fill: var(--st-cream); stroke: var(--st-ink); stroke-width: 4; }
+
+#im { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-size: 62px; }
+.t-cream  { fill: var(--st-cream); stroke: var(--st-cream); stroke-width: 34; stroke-linejoin: round; }
+.t-shadow { fill: var(--st-shadow); stroke: var(--st-shadow); stroke-width: 8; stroke-linejoin: round; transform: translate(0, 7px); }
+.t-ink    { fill: var(--st-ink); stroke: var(--st-ink); stroke-width: 8; stroke-linejoin: round; }
+.t-fill   { fill: var(--st-lilac); }
+
+.sticker-est {
   position: absolute;
-  left: 9cqw;
-  right: 9cqw;
-  top: 71%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6cqw;
+  top: 6cqw;
+  right: 6cqw;
+  padding: 1.6cqw 3.6cqw 1.4cqw;
+  font-family: "Dela Gothic One", "Arial Black", sans-serif;
+  font-size: 4.6cqw;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--st-ink);
+  background: var(--st-ice);
+  border: 0.7cqw solid var(--st-ink);
+  border-radius: 999px;
+  box-shadow: 0 0 0 1.2cqw var(--st-cream), 0 1.6cqw 2cqw rgba(0, 0, 0, 0.35);
+  transform: rotate(6deg);
 }
-.big {
-  margin: 0;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: 5.6cqw;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  text-shadow: 0 0.3cqw 1.2cqw rgba(0, 0, 0, 0.35);
-}
-.big:last-child { justify-self: end; text-align: left; }
 
 /* ---------- the bottom bar ---------- */
 .foot {
