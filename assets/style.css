@@ -1,4 +1,4 @@
-/* yvs.social — deep space showcase: grid and a glowing deck of void cards. Fixed, no scroll. */
+/* yvs.social — deep space showcase: grid and a sealed, glowing deck of void cards. Fixed, no scroll. */
 :root {
   --space: #070b14;
   --navy: #0f1b2d;
@@ -65,33 +65,93 @@ body {
   z-index: 2;
   animation: float 7s ease-in-out infinite;
 }
-.card, .sheet { position: absolute; inset: 0; }
+.card { position: absolute; inset: 0; }
 .card { z-index: 6; }
 
-/* the pile underneath: same black void, loosely stacked */
-.sheet {
-  background: radial-gradient(ellipse 80% 60% at 50% 45%, #07090f 0%, #030407 60%, #010102 100%);
+/* ---------- sealed deck: thickness, seal strip, emblem ---------- */
+.deck { --t: 18px; }
+.side { position: absolute; z-index: 5; overflow: hidden; }
+/* right edge: many stacked card edges */
+.side--right {
+  left: 100%; top: 0;
+  width: var(--t); height: 100%;
+  transform-origin: left top;
+  transform: skewY(45deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(210, 225, 255, 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #11151e, #07090d);
+  box-shadow: inset -1px 0 0 rgba(220, 235, 255, 0.35), 10px 20px 40px rgba(0, 0, 0, 0.55);
+}
+/* bottom edge */
+.side--bottom {
+  left: 0; top: 100%;
+  width: 100%; height: var(--t);
+  transform-origin: left top;
+  transform: skewX(45deg);
+  background:
+    repeating-linear-gradient(180deg, rgba(210, 225, 255, 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #0b0e15, #05070a);
+  box-shadow: inset 0 -1px 0 rgba(220, 235, 255, 0.35), 0 24px 40px rgba(0, 0, 0, 0.6);
+}
+/* glints running along the edges */
+.side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--dir, 180deg), transparent 0%, rgba(200, 225, 255, 0.5) 50%, transparent 100%);
+  background-size: 100% 300%;
+  mix-blend-mode: screen;
+  animation: edge 6s ease-in-out infinite;
+}
+.side--bottom::after { --dir: 90deg; background-size: 300% 100%; animation-name: edge-x; animation-delay: -3s; }
+@keyframes edge   { 0% { background-position: 0 130%; } 60%, 100% { background-position: 0 -30%; } }
+@keyframes edge-x { 0% { background-position: 130% 0; } 60%, 100% { background-position: -30% 0; } }
+
+/* seal strip wrapping across the deck and over the edge */
+.band {
+  position: absolute;
+  z-index: 7;
+  left: 0; right: 0;
+  top: calc(50% - var(--band, 34px) / 2);
+  height: var(--band, 34px);
+  background: linear-gradient(180deg, rgba(14, 18, 28, 0.92), rgba(6, 8, 13, 0.95));
+  border-top: 1px solid rgba(200, 225, 255, 0.35);
+  border-bottom: 1px solid rgba(200, 225, 255, 0.35);
+  box-shadow: 0 0 18px rgba(140, 180, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.band--side { left: 0; right: 0; border-left: 0; box-shadow: none; filter: brightness(0.7); }
+
+/* round emblem sealing the strip */
+.seal {
+  position: absolute;
+  z-index: 8;
+  left: 50%; top: 50%;
+  width: calc(var(--band, 34px) * 2.1);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #1a2030 0%, #07090e 70%);
   box-shadow:
-    inset 0 0 50px rgba(120, 150, 220, 0.07),
-    inset 0 0 2px rgba(220, 235, 255, 0.12),
-    0 24px 50px -16px rgba(0, 0, 0, 0.75);
-  animation: drift 9s ease-in-out infinite;
+    0 0 0 1px rgba(200, 225, 255, 0.45),
+    0 0 24px rgba(150, 190, 255, 0.35),
+    inset 0 2px 6px rgba(255, 255, 255, 0.08),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.6);
+  animation: seal 5s ease-in-out infinite;
 }
-.sheet--1 { z-index: 2; --r: -8deg;  --x: -18px; --y: 14px;  animation-delay: -1s; }
-.sheet--2 { z-index: 3; --r: 6deg;   --x: 20px;  --y: 8px;   animation-delay: -4s; }
-.sheet--3 { z-index: 4; --r: -3.5deg; --x: -8px; --y: -6px;  animation-delay: -6s; }
-.sheet--4 { z-index: 5; --r: 2.5deg; --x: 10px;  --y: 4px;   animation-delay: -2.5s; }
-.sheet { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-@keyframes drift {
-  0%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
-  50%      { transform: translate(calc(var(--x) * 1.15), calc(var(--y) * 1.15)) rotate(calc(var(--r) * 1.2)); }
+.seal__ring {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(from var(--spin),
+    rgba(200, 225, 255, 0.1) 0deg, rgba(200, 225, 255, 0.95) 60deg, rgba(160, 130, 255, 0.6) 120deg,
+    rgba(200, 225, 255, 0.1) 180deg, rgba(255, 170, 140, 0.8) 260deg, rgba(200, 225, 255, 0.1) 330deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin 4s linear infinite reverse;
 }
-/* each card's glint runs at its own pace and phase */
-.sheet .rim { opacity: 0.7; }
-.sheet--1 .rim { animation-duration: 8s;   animation-delay: -2s; }
-.sheet--2 .rim { animation-duration: 7s;   animation-delay: -5s; animation-direction: reverse; }
-.sheet--3 .rim { animation-duration: 9.5s; animation-delay: -1s; }
-.sheet--4 .rim { animation-duration: 6.5s; animation-delay: -3.5s; animation-direction: reverse; }
+@keyframes seal { 50% { box-shadow: 0 0 0 1px rgba(200, 225, 255, 0.6), 0 0 36px rgba(150, 190, 255, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.08), inset 0 -6px 12px rgba(0, 0, 0, 0.6); } }
 
 .card__inner {
   position: absolute;
@@ -233,7 +293,8 @@ body {
 @keyframes streak { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 
 @media (max-width: 640px) {
-  :root { --card-w: min(300px, 74vw); }
+  :root { --card-w: min(300px, 70vw); }
+  .deck { --t: 13px; --band: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

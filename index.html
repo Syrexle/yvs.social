@@ -48,11 +48,9 @@
 <main class="stage">
   <div class="deck" aria-hidden="true">
     <span class="rim rim--glow"></span>
-    <!-- cards underneath: same void, each with its own travelling glint -->
-    <div class="sheet sheet--1"><span class="rim"></span></div>
-    <div class="sheet sheet--2"><span class="rim"></span></div>
-    <div class="sheet sheet--3"><span class="rim"></span></div>
-    <div class="sheet sheet--4"><span class="rim"></span></div>
+    <!-- thickness of the sealed stack: card edges on the right and bottom -->
+    <span class="side side--right"><span class="band band--side"></span></span>
+    <span class="side side--bottom"></span>
     <!-- top card -->
     <div class="card">
       <div class="card__inner">
@@ -60,6 +58,9 @@
         <canvas id="embers"></canvas>
       </div>
       <span class="rim"></span>
+      <!-- seal strip + emblem -->
+      <span class="band"></span>
+      <span class="seal"><span class="seal__ring"></span></span>
     </div>
   </div>
 </main>
