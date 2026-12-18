@@ -1,4 +1,4 @@
-/* yvs.social — deep space with a glowing cursive line. Fixed, no scroll. */
+/* yvs.social — night sky with northern lights. Fixed, no scroll. */
 :root {
   --space: #070b14;
   --navy: #0f1b2d;
@@ -26,60 +26,54 @@ body {
   -webkit-user-select: none;
   user-select: none;
   color: #e9f1ff;
-  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------- space ---------- */
-.space {
+/* ---------- sky ---------- */
+.sky {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, var(--navy-2) 0%, var(--navy) 40%, var(--space) 100%);
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 110%, #0b2a2c 0%, transparent 60%),
+    linear-gradient(180deg, #03060d 0%, #061021 45%, #0a1a2a 80%, #0c1f26 100%);
 }
-.space canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.nebula { position: absolute; border-radius: 50%; filter: blur(80px); }
-.nebula--blue   { width: 60vw; height: 50vh; left: -15vw; top: -10vh; background: rgba(46, 104, 196, 0.32); }
-.nebula--coral  { width: 55vw; height: 55vh; right: -18vw; bottom: -20vh; background: rgba(232, 108, 88, 0.22); }
-.nebula--violet { width: 40vw; height: 40vh; left: 5vw; bottom: -15vh; background: rgba(120, 90, 200, 0.16); }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* ---------- cursive line ---------- */
-.stage { position: fixed; inset: 0; display: grid; place-items: center; padding: 0 6vw; }
-.script {
-  margin: 0;
-  font-family: "Sacramento", "Snell Roundhand", cursive;
-  font-weight: 400;
-  font-size: clamp(56px, 11vw, 168px);
-  line-height: 1.1;
-  text-align: center;
-  white-space: nowrap;
-  color: #f2f7ff;
-  text-shadow:
-    0 0 6px rgba(255, 255, 255, 0.55),
-    0 0 22px rgba(170, 205, 255, 0.55),
-    0 0 60px rgba(120, 160, 255, 0.35),
-    0 0 120px rgba(200, 140, 255, 0.2);
-  animation: reveal 2.4s cubic-bezier(0.22, 1, 0.36, 1) both, glow 6s 2.4s ease-in-out infinite;
-}
-.script__when { white-space: nowrap; }
-.script__at { font-size: 0.8em; opacity: 0.85; padding: 0 0.04em; }
-@keyframes reveal {
-  from { opacity: 0; filter: blur(14px); letter-spacing: 0.08em; }
-  to   { opacity: 1; filter: blur(0);    letter-spacing: 0; }
-}
-@keyframes glow {
-  50% {
-    text-shadow:
-      0 0 8px rgba(255, 255, 255, 0.7),
-      0 0 30px rgba(170, 205, 255, 0.7),
-      0 0 80px rgba(120, 160, 255, 0.45),
-      0 0 150px rgba(200, 140, 255, 0.28);
-  }
+/* ---------- aurora ---------- */
+#aurora {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  filter: blur(4px) saturate(1.15);
 }
 
-@media (max-width: 640px) {
-  .script { font-size: clamp(60px, 23vw, 112px); white-space: normal; line-height: 1.1; }
-  .script__when { display: block; font-size: 0.72em; }
+/* broad glow the ribbons sit in */
+.aurora__haze {
+  position: absolute;
+  left: 10%; right: 10%;
+  top: 15%; height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 70%, rgba(60, 255, 170, 0.26), rgba(90, 120, 255, 0.12) 50%, transparent 72%);
+  filter: blur(40px);
+  animation: haze 12s ease-in-out infinite;
 }
+@keyframes haze { 50% { opacity: 0.6; transform: scale(1.08); } }
+
+/* dark land glow at the bottom so the lights have a horizon */
+.horizon {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(2, 6, 10, 0.85) 70%, #02050a);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
