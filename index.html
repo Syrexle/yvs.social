@@ -2,62 +2,152 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YV$ · Social and networking, coming soon</title>
-<meta name="description" content="YV$ is a social and networking project. Coming soon.">
-<meta name="theme-color" content="#027f82">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YV$</title>
+<meta name="description" content="YV$ is a curated social network for people who make money on the internet. Coming soon.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://yvs.social/">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" href="favicon.ico?v=20" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yvs.social/">
 <meta property="og:title" content="YV$">
-<meta property="og:description" content="A social and networking project. Coming soon.">
-<meta property="og:image" content="https://yvs.social/assets/og-image.jpg">
+<meta property="og:description" content="A curated social network for people who make money on the internet. Coming soon.">
+<meta property="og:image" content="https://yvs.social/assets/og-image.jpg?v=20">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="YV$">
-<meta name="twitter:description" content="A social and networking project. Coming soon.">
-<meta name="twitter:image" content="https://yvs.social/assets/og-image.jpg">
+<meta name="twitter:description" content="A curated social network for people who make money on the internet. Coming soon.">
+<meta name="twitter:image" content="https://yvs.social/assets/og-image.jpg?v=20">
 
-<link rel="preload" as="image" href="assets/yvs-logo-720.webp" imagesrcset="assets/yvs-logo-360.webp 360w, assets/yvs-logo-720.webp 720w" imagesizes="(max-width: 600px) 100vw, 560px">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<main class="desktop">
-  <h1 class="hero">
-    <img class="logo"
-         src="assets/yvs-logo-720.webp"
-         srcset="assets/yvs-logo-360.webp 360w, assets/yvs-logo-720.webp 720w"
-         sizes="(max-width: 600px) 100vw, 560px"
-         width="720" height="720"
-         alt="YV$">
-  </h1>
 
-  <section class="window" aria-label="About YV$">
-    <header class="titlebar">
-      <span class="titlebar__icon" aria-hidden="true">&#9670;</span>
-      <span class="titlebar__text">about.txt</span>
-      <span class="titlebar__buttons" aria-hidden="true">
-        <span class="btn-chrome">_</span><span class="btn-chrome">&#9633;</span><span class="btn-chrome">&times;</span>
-      </span>
-    </header>
-    <div class="window__body">
-      <p class="tagline">A new place for social and networking.</p>
-      <p class="status" role="status">Status: <strong>coming soon</strong><span class="cursor" aria-hidden="true">_</span></p>
+<nav class="nav" aria-label="Main">
+  <a href="#top">YV$</a>
+  <a href="#story">Story</a>
+  <a href="#soon">Soon</a>
+</nav>
+
+<main>
+  <section class="hero" id="top">
+    <h1 class="sr-only">YV$</h1>
+    <div class="scenes" aria-hidden="true">
+      <div class="scene is-on" data-scene="a"></div>
+      <div class="scene" data-scene="b"></div>
+      <div class="scene" data-scene="c"></div>
+      <div class="scene" data-scene="d"></div>
     </div>
+    <div class="thumbs" role="group" aria-label="Choose a scene">
+      <button class="thumb is-on" type="button" aria-label="Scene 1, chrome logo"><img src="assets/hero/a-thumb.webp" alt="" width="180" height="223"></button>
+      <button class="thumb" type="button" aria-label="Scene 2, dollar sign"><img src="assets/hero/b-thumb.webp" alt="" width="180" height="223"></button>
+      <button class="thumb" type="button" aria-label="Scene 3, liquid metal"><img src="assets/hero/c-thumb.webp" alt="" width="180" height="223"></button>
+      <button class="thumb" type="button" aria-label="Scene 4, logo with droplets"><img src="assets/hero/d-thumb.webp" alt="" width="180" height="223"></button>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-label="Story">
+    <div class="thread">
+      <p class="msg">oh hey. you’re early</p>
+      <p class="msg">this is yv$</p>
+      <p class="msg gap">it’s a social network for people who make money on the internet</p>
+      <p class="msg">curated. so the room stays good</p>
+      <figure class="card gap">
+        <img src="assets/yvs-chrome.webp" alt="YV$ in liquid chrome" width="720" height="960" loading="lazy">
+        <figcaption>coming soon</figcaption>
+      </figure>
+      <p class="msg gap">internet money. est 2026</p>
+      <p class="msg me gap">ok when does it open?</p>
+      <p class="msg gap">soon</p>
+      <p class="msg typing" role="img" aria-label="Typing"><i></i><i></i><i></i></p>
+    </div>
+  </section>
+
+  <section class="soon" id="soon">
+    <p class="far" aria-hidden="true">social</p>
+    <p class="near" aria-hidden="true">networking</p>
+    <h2>internet money</h2>
+    <p class="near" aria-hidden="true">est 2026</p>
+    <p class="far" aria-hidden="true">soon</p>
   </section>
 </main>
 
-<footer class="taskbar">
-  <span class="taskbar__start"><span aria-hidden="true">&#9670;</span> YV$</span>
-  <span class="taskbar__tray">yvs.social</span>
-</footer>
+<footer class="foot"><span>yvs.social</span><span>2026</span></footer>
+
+<script>
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tall = matchMedia('(max-aspect-ratio: 4/5)');
+  var scenes = [].slice.call(document.querySelectorAll('.scene'));
+  var thumbs = [].slice.call(document.querySelectorAll('.thumb'));
+  var DUR = 6000, at = 0, spent = 0, last = 0, paused = reduce, seen = true;
+
+  // each scene gets its video only when it is first needed
+  function load(i) {
+    var s = scenes[i], src = 'assets/hero/' + s.dataset.scene + (tall.matches ? 'p' : 'l'), v = s.firstChild;
+    if (v && v.dataset.src === src) return v;
+    if (v) s.removeChild(v);
+    v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.preload = reduce ? 'none' : 'auto';
+    v.poster = src + '.webp'; v.src = src + '.mp4'; v.dataset.src = src; v.tabIndex = -1;
+    s.appendChild(v);
+    return v;
+  }
+  function sync() {
+    scenes.forEach(function (s, i) {
+      var v = s.firstChild; if (!v) return;
+      if (i === at && seen && !paused) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    });
+  }
+  function go(i) {
+    at = i; spent = 0;
+    load(i);
+    scenes.forEach(function (s, n) { s.classList.toggle('is-on', n === i); });
+    thumbs.forEach(function (t, n) {
+      t.classList.toggle('is-on', n === i);
+      t.setAttribute('aria-pressed', n === i);
+      t.style.setProperty('--p', reduce && n === i ? 1 : 0);
+    });
+    sync();
+    if (!reduce) setTimeout(function () { load((at + 1) % scenes.length); }, 2500);
+  }
+  thumbs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      if (i === at && !reduce) { paused = !paused; sync(); }   // tap the current one to pause
+      else { if (!reduce) paused = false; go(i); }
+    });
+  });
+  setInterval(function () {
+    var now = performance.now(), d = Math.min(now - last, 200); last = now;
+    if (paused || !seen || document.hidden) return;
+    spent += d;
+    thumbs[at].style.setProperty('--p', Math.min(1, spent / DUR));
+    if (spent >= DUR) go((at + 1) % scenes.length);
+  }, 50);
+  tall.addEventListener('change', function () { go(at); });
+  go(0);
+
+  var nav = document.querySelector('.nav');
+  new IntersectionObserver(function (e) {
+    seen = e[0].isIntersecting; nav.classList.toggle('is-solid', e[0].intersectionRatio < 0.9); sync();
+  }, { threshold: [0, 0.9] }).observe(document.querySelector('.hero'));
+
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.msg, .card, .soon').forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
