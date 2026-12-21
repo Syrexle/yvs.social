@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -42,16 +42,12 @@
   <section class="hero" id="top">
     <h1 class="sr-only">YV$</h1>
     <div class="scenes" aria-hidden="true">
-      <div class="scene is-on" data-scene="a"></div>
-      <div class="scene" data-scene="b"></div>
-      <div class="scene" data-scene="c"></div>
+      <div class="scene is-on" data-scene="b"></div>
       <div class="scene" data-scene="d"></div>
     </div>
     <div class="thumbs" role="group" aria-label="Choose a scene">
-      <button class="thumb is-on" type="button" aria-label="Scene 1, chrome logo"><img src="assets/hero/a-thumb.webp" alt="" width="180" height="223"></button>
-      <button class="thumb" type="button" aria-label="Scene 2, dollar sign"><img src="assets/hero/b-thumb.webp" alt="" width="180" height="223"></button>
-      <button class="thumb" type="button" aria-label="Scene 3, liquid metal"><img src="assets/hero/c-thumb.webp" alt="" width="180" height="223"></button>
-      <button class="thumb" type="button" aria-label="Scene 4, logo with droplets"><img src="assets/hero/d-thumb.webp" alt="" width="180" height="223"></button>
+      <button class="thumb is-on" type="button" aria-label="Scene 1, dollar sign"><img src="assets/hero/b-thumb.webp?v=21" alt="" width="180" height="223"></button>
+      <button class="thumb" type="button" aria-label="Scene 2, chrome logo"><img src="assets/hero/d-thumb.webp?v=21" alt="" width="180" height="223"></button>
     </div>
   </section>
 
@@ -60,14 +56,10 @@
       <p class="msg">oh hey. you’re early</p>
       <p class="msg">this is yv$</p>
       <p class="msg gap">it’s a social network for people who make money on the internet</p>
-      <p class="msg">curated. so the room stays good</p>
-      <figure class="card gap">
-        <img src="assets/yvs-chrome.webp" alt="YV$ in liquid chrome" width="720" height="960" loading="lazy">
-        <figcaption>coming soon</figcaption>
-      </figure>
-      <p class="msg gap">internet money. est 2026</p>
-      <p class="msg me gap">ok when does it open?</p>
+      <p class="msg">curated, so the room stays good</p>
+      <p class="msg me gap">sweet, when does it open?</p>
       <p class="msg gap">soon</p>
+      <p class="msg">follow us on instagram: <a href="https://www.instagram.com/yvs.social/" target="_blank" rel="noopener">https://www.instagram.com/<wbr>yvs.social/</a></p>
       <p class="msg typing" role="img" aria-label="Typing"><i></i><i></i><i></i></p>
     </div>
   </section>
@@ -100,7 +92,7 @@
     v.muted = v.loop = v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
     v.preload = reduce ? 'none' : 'auto';
-    v.poster = src + '.webp'; v.src = src + '.mp4'; v.dataset.src = src; v.tabIndex = -1;
+    v.poster = src + '.webp?v=21'; v.src = src + '.mp4?v=21'; v.dataset.src = src; v.tabIndex = -1;
     s.appendChild(v);
     return v;
   }
@@ -146,7 +138,7 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.msg, .card, .soon').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('.msg').forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
