@@ -31,7 +31,8 @@ body {
   font: 400 13px/1 var(--mono);
   transition: background-color .3s;
 }
-.nav.is-solid { background: var(--bubble); }
+/* keeps the menu distinct when a chat bubble sits behind it */
+.nav.is-solid { background: #0b0b0c; box-shadow: 0 0 0 1px #3a3d43; }
 .nav a { padding: 14px 13px; color: var(--silver); text-decoration: none; }
 .nav a:hover { color: #eceef1; }
 
@@ -101,7 +102,7 @@ body {
 .js .is-in { opacity: 1; transform: none; }
 
 /* ---------- stacked words ---------- */
-.insta { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px 20px 48px; }
+.insta { display: grid; justify-items: center; padding: 92px 20px 96px; }
 .insta iframe {
   display: block; width: 100%; max-width: 480px; height: 460px; border: 0; border-radius: 22px;
   background: #fff; color-scheme: light;
