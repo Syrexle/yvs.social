@@ -110,7 +110,7 @@ body {
 }
 
 .foot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px 24px calc(20px + env(safe-area-inset-bottom, 0px)); font: 400 13px/1 var(--mono); color: var(--dim); }
-.foot img { display: block; width: 66px; height: auto; }
+.foot img { display: block; width: 100px; height: auto; }
 .foot span:last-child { text-align: right; }
 
 @media (prefers-reduced-motion: reduce) {
