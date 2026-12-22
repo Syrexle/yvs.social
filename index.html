@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -42,12 +42,12 @@
   <section class="hero" id="top">
     <h1 class="sr-only">YV$</h1>
     <div class="scenes" aria-hidden="true">
-      <div class="scene is-on" data-scene="b"></div>
-      <div class="scene" data-scene="d"></div>
+      <div class="scene is-on" data-scene="d"></div>
+      <div class="scene" data-scene="b"></div>
     </div>
     <div class="thumbs" role="group" aria-label="Choose a scene">
-      <button class="thumb is-on" type="button" aria-label="Scene 1, dollar sign"><img src="assets/hero/b-thumb.webp?v=21" alt="" width="180" height="223"></button>
-      <button class="thumb" type="button" aria-label="Scene 2, chrome logo"><img src="assets/hero/d-thumb.webp?v=21" alt="" width="180" height="223"></button>
+      <button class="thumb is-on" type="button" aria-label="Scene 1, chrome logo"><img src="assets/hero/d-thumb.webp?v=21" alt="" width="180" height="223"></button>
+      <button class="thumb" type="button" aria-label="Scene 2, dollar sign"><img src="assets/hero/b-thumb.webp?v=21" alt="" width="180" height="223"></button>
     </div>
   </section>
 
@@ -55,8 +55,7 @@
     <div class="thread">
       <p class="msg">oh hey. you’re early</p>
       <p class="msg">this is yv$</p>
-      <p class="msg gap">it’s a social network for people who make money on the internet</p>
-      <p class="msg">curated, so the room stays good</p>
+      <p class="msg gap">it’s a social gathering for people who make money on the internet</p>
       <p class="msg me gap">sweet, when does it open?</p>
       <p class="msg gap">soon</p>
       <p class="msg">follow us on instagram: <a href="https://www.instagram.com/yvs.social/" target="_blank" rel="noopener">https://www.instagram.com/<wbr>yvs.social/</a></p>
@@ -78,13 +77,13 @@
   var tall = matchMedia('(max-aspect-ratio: 4/5)');
   var scenes = [].slice.call(document.querySelectorAll('.scene'));
   var thumbs = [].slice.call(document.querySelectorAll('.thumb'));
-  var DUR = 6000, at = 0, spent = 0, last = 0, paused = reduce, seen = true;
+  var DUR = 6000, at = 0, spent = 0, last = 0, paused = reduce, seen = true, blocked = false;
 
   // each scene gets its video only when it is first needed
   function load(i) {
-    var s = scenes[i], src = 'assets/hero/' + s.dataset.scene + (tall.matches ? 'p' : 'l'), v = s.firstChild;
+    var s = scenes[i], src = 'assets/hero/' + s.dataset.scene + (tall.matches ? 'p' : 'l'), v = s.querySelector('video');
     if (v && v.dataset.src === src) return v;
-    if (v) s.removeChild(v);
+    s.textContent = '';
     v = document.createElement('video');
     v.muted = v.loop = v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
@@ -93,10 +92,20 @@
     s.appendChild(v);
     return v;
   }
+  // Low Power Mode and some browser settings refuse even silent video:
+  // play the same loop as an animated image instead
+  function useImage(s, src) {
+    var im = s.querySelector('img');
+    if (!im) { im = new Image(); im.alt = ''; im.src = src + '-anim.webp?v=23'; s.appendChild(im); }
+    im.hidden = paused;
+  }
   function sync() {
     scenes.forEach(function (s, i) {
-      var v = s.firstChild; if (!v) return;
-      if (i === at && seen && !paused) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+      var v = s.querySelector('video'); if (!v) return;
+      if (blocked) { if (i === at) useImage(s, v.dataset.src); return; }
+      if (i !== at || !seen || paused) { v.pause(); return; }
+      var p = v.play();
+      if (p) p.catch(function (e) { if (e.name === 'NotAllowedError' && !blocked) { blocked = true; sync(); } });
     });
   }
   function go(i) {
@@ -113,7 +122,7 @@
   }
   thumbs.forEach(function (t, i) {
     t.addEventListener('click', function () {
-      if (i === at && !reduce) { paused = !paused; sync(); }   // tap the current one to pause
+      if (i === at) { paused = !paused; sync(); }   // tap the current one to pause
       else { if (!reduce) paused = false; go(i); }
     });
   });
@@ -124,6 +133,7 @@
     thumbs[at].style.setProperty('--p', Math.min(1, spent / DUR));
     if (spent >= DUR) go((at + 1) % scenes.length);
   }, 50);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
   tall.addEventListener('change', function () { go(at); });
   go(0);
 
