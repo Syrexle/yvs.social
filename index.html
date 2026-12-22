@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=26">
+<link rel="stylesheet" href="assets/style.css?v=27">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -58,14 +58,10 @@
       <p class="msg gap">it’s a social gathering for people who make money on the internet</p>
       <p class="msg me gap">sweet, when does it open?</p>
       <p class="msg gap">soon</p>
-      <p class="msg">follow us for updates: <a href="https://www.instagram.com/yvs.social/" target="_blank" rel="noopener">https://www.instagram.com/<wbr>yvs.social/</a></p>
+      <p class="msg share" id="gallery">follow us for updates: <a href="https://www.instagram.com/yvs.social/" target="_blank" rel="noopener">https://www.instagram.com/<wbr>yvs.social/</a>
+        <iframe src="https://www.instagram.com/yvs.social/embed/" title="Latest posts from @yvs.social on Instagram" scrolling="no"></iframe></p>
       <p class="msg typing" role="img" aria-label="Typing"><i></i><i></i><i></i></p>
     </div>
-  </section>
-
-  <section class="insta" id="gallery">
-    <h2 class="sr-only">Latest on Instagram</h2>
-    <iframe src="https://www.instagram.com/yvs.social/embed/" title="Latest posts from @yvs.social on Instagram" loading="lazy" scrolling="no"></iframe>
   </section>
 </main>
 
@@ -148,7 +144,7 @@
   document.querySelectorAll('.msg').forEach(function (el) { io.observe(el); });
 
   // Instagram reports the embed's height, so the card fits whatever is posted
-  var ig = document.querySelector('.insta iframe');
+  var ig = document.querySelector('.share iframe');
   addEventListener('message', function (e) {
     if (e.origin !== 'https://www.instagram.com' || e.source !== ig.contentWindow) return;
     try {
